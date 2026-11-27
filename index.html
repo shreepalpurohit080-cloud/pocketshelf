@@ -1,0 +1,2995 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pocket Shelf — Pocket-Sized Playbooks for Big Results</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif']
+          },
+          colors: {
+            emeraldShelf: {
+              950: '#02241B',
+              900: '#043528',
+              800: '#064E3B',
+              700: '#0A664E',
+              600: '#0F7F62'
+            },
+            gold: {
+              300: '#F5DF96',
+              400: '#E5C158',
+              500: '#D4AF37',
+              600: '#B59021'
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- QRCode.js for dynamic client-side UPI QR generation -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+  <!-- Chart.js for interactive Owner Analytics Dashboard charts -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+
+  <!-- Baked-in Seed Data (Updated automatically when exporting Ready-to-Host index.html) -->
+  <script id="pocket-shelf-seed-data" type="application/json">
+  {
+    "settings": {
+      "storeName": "Pocket Shelf",
+      "tagline": "Pocket-Sized Playbooks for Big Results",
+      "subTagline": "Practical, zero-fluff digital guides for students, creators, and modern learners.",
+      "merchantName": "Pocket Shelf",
+      "upiId": "pocketshelf@okaxis",
+      "instagramHandle": "pocketshelf.in",
+      "telegramHandle": "pocketshelf_in",
+      "supportEmail": "support@pocketshelf.in",
+      "ownerPin": "1234"
+    },
+    "ebooks": [
+      {
+        "id": "zero-se-pehle-10k-hinglish",
+        "title": "Zero Se Pehle ₹10,000",
+        "subtitle": "A no-BS practical online earning roadmap in easy conversational Hinglish built for Indian students and beginners.",
+        "editionBadge": "Hinglish Edition",
+        "category": "Online Earning",
+        "language": "Hinglish",
+        "price": 99,
+        "mrp": 299,
+        "pages": "35+ Pages PDF",
+        "coverTheme": "emerald",
+        "coverImageUrl": "",
+        "downloadUrl": "https://drive.google.com/file/d/REPLACE_WITH_HINGLISH_PDF_ID/view",
+        "razorpayLink": "",
+        "highlights": [
+          "7 Practical Chapters",
+          "Scam Radar Checklist",
+          "30-Day Action Plan",
+          "Copy-Paste Scripts & Printable Tracker"
+        ],
+        "createdAt": 1730000001000
+      },
+      {
+        "id": "zero-to-first-10k-english",
+        "title": "Zero to First ₹10,000",
+        "subtitle": "A crisp, zero-fluff online earning playbook in clear English for Indian students, freshers, and self-starters.",
+        "editionBadge": "English Edition",
+        "category": "Online Earning",
+        "language": "English",
+        "price": 99,
+        "mrp": 299,
+        "pages": "35+ Pages PDF",
+        "coverTheme": "navy",
+        "coverImageUrl": "",
+        "downloadUrl": "https://drive.google.com/file/d/REPLACE_WITH_ENGLISH_PDF_ID/view",
+        "razorpayLink": "",
+        "highlights": [
+          "7 Practical Chapters",
+          "Scam Radar Checklist",
+          "30-Day Action Plan",
+          "Copy-Paste Scripts & Printable Tracker"
+        ],
+        "createdAt": 1730000002000
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .view-animate {
+      animation: fadeSlideUp 0.28s ease-out both;
+    }
+    @keyframes checkPop {
+      0% { transform: scale(0.55); opacity: 0; }
+      72% { transform: scale(1.08); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-check-pop {
+      animation: checkPop 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); opacity: 0.7; }
+      100% { transform: scale(1.38); opacity: 0; }
+    }
+    .animate-pulse-ring {
+      animation: pulseRing 1.9s ease-out infinite;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-[#F8FAF9] text-[#0F172A] font-sans antialiased selection:bg-[#D4AF37] selection:text-[#02241B] overflow-x-hidden">
+
+  <!-- ======================================================================= -->
+  <!-- TOP NAVIGATION BAR                                                      -->
+  <!-- ======================================================================= -->
+  <header class="sticky top-0 z-40 border-b border-[#D4AF37]/25 bg-[#064E3B]/95 text-white backdrop-blur-md shadow-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
+      <!-- Pocket Shelf Custom Inline SVG Logo -->
+      <button id="nav-brand-btn" type="button" class="group flex items-center gap-3 rounded-xl text-left focus:outline-none">
+        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#D4AF37]/60 bg-[#043528] shadow-sm transition-transform group-hover:scale-105">
+          <!-- Minimalist Book & Shelf Logo SVG in Gold & Emerald -->
+          <svg class="h-6 w-6" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="4" y="6" width="6" height="17" rx="1.5" fill="#D4AF37" />
+            <rect x="12" y="9" width="6" height="14" rx="1.5" fill="#10B981" stroke="#D4AF37" stroke-width="1.2" />
+            <path d="M20.5 7.5L26 9L23 23L17.5 21.5L20.5 7.5Z" fill="#F5DF96" />
+            <rect x="3" y="25" width="26" height="2.6" rx="1.3" fill="#D4AF37" />
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <span id="nav-store-name" class="block font-display text-base font-extrabold tracking-tight text-white sm:text-lg">Pocket Shelf</span>
+          <span class="block text-[10px] font-semibold uppercase tracking-[0.14em] text-[#F5DF96]">Digital Playbooks</span>
+        </div>
+      </button>
+
+      <!-- Desktop Navigation Links -->
+      <nav id="desktop-nav" class="hidden items-center gap-7 text-sm font-medium text-emerald-100/90 md:flex">
+        <a href="#store-hero" class="rounded-lg px-2 py-1 transition-colors hover:text-[#F5DF96]">Store</a>
+        <a href="#catalog-section" class="rounded-lg px-2 py-1 transition-colors hover:text-[#F5DF96]">Categories</a>
+        <a href="#how-it-works-section" class="rounded-lg px-2 py-1 transition-colors hover:text-[#F5DF96]">How It Works</a>
+        <a href="#faq-section" class="rounded-lg px-2 py-1 transition-colors hover:text-[#F5DF96]">FAQ</a>
+      </nav>
+
+      <!-- Right Action Buttons -->
+      <div class="flex items-center gap-2">
+        <a id="nav-support-link" href="https://t.me/pocketshelf_in" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-xl border border-[#D4AF37]/45 bg-[#043528] px-3.5 py-2 text-xs font-semibold text-[#F5DF96] transition-all hover:border-[#D4AF37] hover:bg-[#0A664E] hover:text-white sm:px-4 sm:text-sm">
+          <svg class="h-4 w-4 shrink-0 text-[#D4AF37]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/>
+          </svg>
+          <span>Support</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================================= -->
+  <!-- VIEW 1: STOREFRONT VIEW                                                 -->
+  <!-- ======================================================================= -->
+  <div id="view-storefront" class="view-animate flex-1">
+    <!-- Hero Editorial Section -->
+    <section id="store-hero" class="relative overflow-hidden bg-gradient-to-b from-[#064E3B] via-[#054232] to-[#032E22] text-white">
+      <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(212,175,55,0.18),_transparent_62%)]"></div>
+
+      <div class="relative mx-auto max-w-6xl px-4 pt-12 pb-16 text-center sm:px-6 sm:pt-16 sm:pb-20">
+        <div class="mb-5 inline-flex items-center gap-2 rounded-full border border-[#D4AF37]/40 bg-[#043528]/85 px-4 py-1.5 text-xs font-semibold tracking-wide text-[#F5DF96] shadow-sm">
+          <span class="h-2 w-2 rounded-full bg-[#D4AF37]"></span>
+          <span>Curated Multi-Niche Digital Bookstore • Instant PDF Delivery</span>
+        </div>
+
+        <h1 id="hero-tagline" class="mx-auto max-w-3xl font-display text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl sm:leading-[1.14]">
+          Pocket-Sized Playbooks for <span class="bg-gradient-to-r from-[#F5DF96] via-[#E5C158] to-[#D4AF37] bg-clip-text text-transparent">Big Results</span>
+        </h1>
+
+        <p id="hero-subtagline" class="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-emerald-100/90 sm:text-lg">
+          Practical, zero-fluff digital guides for students, creators, and modern learners.
+        </p>
+
+        <!-- Single-Edition Clarity Pill -->
+        <div class="mx-auto mt-6 inline-flex max-w-xl items-center gap-2.5 rounded-2xl border border-[#D4AF37]/35 bg-[#02241B]/65 px-4 py-2.5 text-xs font-medium text-[#F5DF96] sm:text-sm">
+          <svg class="h-4 w-4 shrink-0 text-[#D4AF37]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          <span>Transparent single-edition pricing — pick the exact guide &amp; language you prefer starting at ₹99.</span>
+        </div>
+
+        <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <a href="#catalog-section" class="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#D4AF37] via-[#E5C158] to-[#D4AF37] px-7 py-3.5 text-sm font-extrabold text-[#02241B] shadow-lg shadow-black/25 transition-all hover:scale-[1.02] hover:brightness-105 active:scale-[0.99] sm:w-auto sm:text-base">
+            <span>Browse All Playbooks</span>
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+          </a>
+          <a href="#how-it-works-section" class="inline-flex w-full items-center justify-center gap-2 rounded-2xl border border-[#D4AF37]/40 bg-[#043528]/80 px-6 py-3.5 text-sm font-semibold text-white transition-all hover:border-[#D4AF37] hover:bg-[#0A664E] sm:w-auto">
+            <span>How Instant Delivery Works</span>
+          </a>
+        </div>
+
+        <!-- Editorial Trust Metrics Strip -->
+        <div class="mx-auto mt-10 grid max-w-3xl grid-cols-2 gap-3 sm:grid-cols-4">
+          <div class="flex items-center justify-center gap-2 rounded-2xl border border-[#D4AF37]/20 bg-[#043528]/60 px-3 py-3 text-xs font-semibold text-emerald-50">
+            <svg class="h-4 w-4 shrink-0 text-[#D4AF37]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            <span>Instant PDF Access</span>
+          </div>
+          <div class="flex items-center justify-center gap-2 rounded-2xl border border-[#D4AF37]/20 bg-[#043528]/60 px-3 py-3 text-xs font-semibold text-emerald-50">
+            <svg class="h-4 w-4 shrink-0 text-[#D4AF37]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+            <span>Direct UPI Safe</span>
+          </div>
+          <div class="flex items-center justify-center gap-2 rounded-2xl border border-[#D4AF37]/20 bg-[#043528]/60 px-3 py-3 text-xs font-semibold text-emerald-50">
+            <svg class="h-4 w-4 shrink-0 text-[#D4AF37]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+            <span>Phone &amp; Print Ready</span>
+          </div>
+          <div class="flex items-center justify-center gap-2 rounded-2xl border border-[#D4AF37]/20 bg-[#043528]/60 px-3 py-3 text-xs font-semibold text-emerald-50">
+            <svg class="h-4 w-4 shrink-0 text-[#D4AF37]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M8 12l2.5 2.5L16 9"/></svg>
+            <span>Zero Fluff Guides</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Storefront Content -->
+    <main class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+      <!-- CATALOG & MULTI-NICHE FILTERS -->
+      <section id="catalog-section" class="scroll-mt-20">
+        <div class="flex flex-col gap-5">
+          <div class="flex flex-col justify-between gap-3 md:flex-row md:items-end">
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-widest text-[#064E3B]">The Collection</span>
+              <h2 class="mt-1 font-display text-2xl font-extrabold text-[#0F172A] sm:text-3xl">Explore Practical Digital Guides</h2>
+              <p class="mt-1 text-sm text-slate-600">Each edition is sold individually so you pay only for the exact book and language you want.</p>
+            </div>
+            <div class="text-xs font-semibold text-slate-500">
+              Showing <span id="catalog-count-label" class="font-extrabold text-[#064E3B]">2</span> playbooks
+            </div>
+          </div>
+
+          <!-- Dual Filter Bar: Multi-Niche Categories + Language Filter -->
+          <div class="flex flex-col gap-3 rounded-3xl border border-slate-200/90 bg-white p-4 shadow-sm lg:flex-row lg:items-center lg:justify-between">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="mr-1 text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Category:</span>
+              <div id="category-filter-bar" class="flex flex-wrap gap-1.5">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+            <div class="h-px w-full bg-slate-100 lg:h-6 lg:w-px"></div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="mr-1 text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Language:</span>
+              <div id="language-filter-bar" class="flex flex-wrap gap-1.5">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Responsive Side-by-Side eBook Grid -->
+        <div id="catalog-grid" class="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2">
+          <!-- Rendered dynamically -->
+        </div>
+      </section>
+
+      <!-- HOW IT WORKS (3-STEP TRUST STRIP) -->
+      <section id="how-it-works-section" class="mt-16 scroll-mt-20 sm:mt-20">
+        <div class="rounded-3xl bg-gradient-to-br from-[#064E3B] via-[#043A2C] to-[#02241B] p-6 text-white shadow-lg sm:p-10">
+          <div class="text-center">
+            <span class="text-xs font-extrabold uppercase tracking-widest text-[#D4AF37]">Zero Waiting • 24×7 Access</span>
+            <h2 class="mt-1.5 font-display text-2xl font-extrabold sm:text-3xl">How It Works in 3 Simple Steps</h2>
+            <p class="mx-auto mt-2 max-w-xl text-xs text-emerald-100/80 sm:text-sm">From checkout to reading on your phone in under 60 seconds.</p>
+          </div>
+
+          <div class="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
+            <div class="rounded-2xl border border-[#D4AF37]/25 bg-[#043528]/70 p-6">
+              <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#D4AF37] font-display text-sm font-extrabold text-[#02241B]">1</div>
+              <h3 class="mt-4 font-display text-base font-bold text-white">Pick Your Guide</h3>
+              <p class="mt-1.5 text-xs leading-relaxed text-emerald-100/80">Choose the exact topic and language edition (English or Hinglish) you want to read — no forced bundles.</p>
+            </div>
+            <div class="rounded-2xl border border-[#D4AF37]/25 bg-[#043528]/70 p-6">
+              <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#D4AF37] font-display text-sm font-extrabold text-[#02241B]">2</div>
+              <h3 class="mt-4 font-display text-base font-bold text-white">Instant UPI Payment</h3>
+              <p class="mt-1.5 text-xs leading-relaxed text-emerald-100/80">Scan the live UPI QR code or tap directly into GPay, PhonePe, or Paytm — or pay via Razorpay where enabled.</p>
+            </div>
+            <div class="rounded-2xl border border-[#D4AF37]/25 bg-[#043528]/70 p-6">
+              <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#D4AF37] font-display text-sm font-extrabold text-[#02241B]">3</div>
+              <h3 class="mt-4 font-display text-base font-bold text-white">Download PDF Immediately</h3>
+              <p class="mt-1.5 text-xs leading-relaxed text-emerald-100/80">Land directly on your Thank You page and tap the download button to save your high-resolution PDF instantly.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ ACCORDION SECTION -->
+      <section id="faq-section" class="mt-16 scroll-mt-20 sm:mt-20">
+        <div class="mx-auto max-w-3xl">
+          <div class="text-center">
+            <span class="text-xs font-extrabold uppercase tracking-widest text-[#064E3B]">Need Clarity?</span>
+            <h2 class="mt-1 font-display text-2xl font-extrabold text-[#0F172A] sm:text-3xl">Frequently Asked Questions</h2>
+          </div>
+          <div id="faq-list" class="mt-8 space-y-3">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- VIEW 2: DEDICATED PAYMENT / CHECKOUT PAGE                               -->
+  <!-- ======================================================================= -->
+  <main id="view-checkout" class="hidden view-animate flex-1 mx-auto w-full max-w-5xl px-4 py-8 sm:px-6 sm:py-10">
+    <!-- Top Checkout Header -->
+    <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
+      <button id="checkout-back-btn" type="button" class="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-xs font-bold text-[#064E3B] shadow-sm transition-all hover:border-[#064E3B] hover:bg-emerald-50 sm:text-sm">
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        <span>Back to Pocket Shelf</span>
+      </button>
+      <div class="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-1.5 text-xs font-bold text-[#064E3B]">
+        <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <span>Secure Checkout • Instant PDF Unlock</span>
+      </div>
+    </div>
+
+    <!-- Owner Notice when default placeholder UPI is active -->
+    <div id="checkout-upi-notice" class="hidden mb-5 rounded-2xl border border-amber-300 bg-amber-50 p-4 text-xs leading-relaxed text-amber-950 sm:text-sm">
+      <strong>Store Owner Note:</strong> Placeholder UPI ID (<code class="rounded bg-amber-100 px-1.5 py-0.5 font-mono">pocketshelf@okaxis</code>) is currently active. Open the <strong>Owner Dashboard</strong> from the footer to enter your real UPI ID and Google Drive PDF links.
+    </div>
+
+    <!-- Spacious 2-Column Checkout Layout -->
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+      <!-- Left: Selected Single-Edition Summary -->
+      <div class="lg:col-span-5">
+        <div class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3.5">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-[#064E3B]">Order Summary</span>
+            <span id="checkout-edition-badge" class="rounded-full bg-[#064E3B] px-3 py-1 text-[11px] font-bold text-[#F5DF96]">English Edition</span>
+          </div>
+
+          <div class="mt-4">
+            <span id="checkout-category-tag" class="inline-block rounded-md bg-slate-100 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-600">Online Earning</span>
+            <h1 id="checkout-title" class="mt-2 font-display text-xl font-extrabold leading-snug text-[#0F172A]">eBook Title</h1>
+            <p id="checkout-pages" class="mt-1 text-xs font-semibold text-slate-500">35+ Pages PDF • Instant Download</p>
+          </div>
+
+          <ul id="checkout-highlights" class="mt-4 space-y-2 border-t border-slate-100 pt-4 text-xs text-slate-700">
+            <!-- Highlights populated dynamically -->
+          </ul>
+
+          <div class="mt-5 rounded-2xl bg-[#F8FAF9] p-4 border border-slate-200/70">
+            <div class="flex items-center justify-between text-xs text-slate-500">
+              <span>Single-Edition MRP</span>
+              <span id="checkout-mrp" class="line-through">₹299</span>
+            </div>
+            <div class="mt-1.5 flex items-center justify-between text-xs font-semibold text-emerald-700">
+              <span>Instant Reader Discount</span>
+              <span id="checkout-savings">67% OFF</span>
+            </div>
+            <div class="mt-3 flex items-baseline justify-between border-t border-slate-200 pt-3">
+              <span class="text-sm font-bold text-[#0F172A]">Total Payable</span>
+              <span id="checkout-price" class="font-display text-2xl font-extrabold text-[#064E3B]">₹99</span>
+            </div>
+          </div>
+
+          <p class="mt-4 flex items-start gap-2 text-[11px] leading-relaxed text-slate-500">
+            <svg class="mt-0.5 h-4 w-4 shrink-0 text-[#064E3B]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            <span>Zero manual waiting — immediately after payment confirmation, you are taken straight to your Thank You &amp; PDF Download page.</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Right: Payment Gateway OR Direct UPI Checkout -->
+      <div class="space-y-6 lg:col-span-7">
+        <!-- RAZORPAY DIRECT MODE (Shown when book has custom Razorpay Payment Link configured) -->
+        <div id="checkout-razorpay-mode" class="hidden rounded-3xl border-2 border-[#064E3B] bg-white p-6 shadow-md sm:p-8">
+          <div class="flex items-center justify-between gap-2">
+            <span class="rounded-full bg-emerald-100 px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-[#064E3B]">Automated Online Checkout</span>
+            <span class="text-xs font-semibold text-slate-500">UPI • Cards • NetBanking</span>
+          </div>
+          <h2 class="mt-4 font-display text-xl font-extrabold text-[#0F172A]">Pay Securely Online</h2>
+          <p class="mt-2 text-sm leading-relaxed text-slate-600">
+            Complete your payment securely through our verified payment gateway. Once confirmed, you will be automatically redirected back to Pocket Shelf's Thank You page with your instant PDF download link.
+          </p>
+
+          <a id="checkout-razorpay-primary-btn" href="#" target="_blank" rel="noopener noreferrer" class="mt-6 flex w-full items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-r from-[#D4AF37] via-[#E5C158] to-[#D4AF37] px-6 py-4 text-base font-extrabold text-[#02241B] shadow-lg shadow-[#D4AF37]/25 transition-all hover:brightness-105 active:scale-[0.99]">
+            <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+            <span id="checkout-razorpay-btn-label">Pay Securely Online — ₹99</span>
+          </a>
+
+          <div class="mt-5 border-t border-slate-100 pt-4 text-center">
+            <button id="switch-to-direct-upi-btn" type="button" class="text-xs font-bold text-[#064E3B] underline decoration-[#D4AF37] underline-offset-4 hover:text-[#0A664E]">
+              Or switch to Direct UPI QR Payment instead
+            </button>
+          </div>
+        </div>
+
+        <!-- BUILT-IN DIRECT UPI CHECKOUT MODE -->
+        <div id="checkout-upi-mode" class="space-y-6">
+          <!-- Step 1: UPI QR Code & App Deep Link -->
+          <div class="rounded-3xl border border-[#D4AF37]/45 bg-white p-5 shadow-md sm:p-6">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#064E3B] text-xs font-extrabold text-[#F5DF96]">1</span>
+                <h2 class="font-display text-base font-bold text-[#0F172A]">Pay via Direct UPI</h2>
+              </div>
+              <span class="rounded-lg bg-emerald-50 px-2.5 py-1 text-[11px] font-bold text-[#064E3B]">GPay • PhonePe • Paytm • BHIM</span>
+            </div>
+
+            <div class="mt-5 grid grid-cols-1 items-center gap-6 sm:grid-cols-12">
+              <!-- Live Dynamic UPI QR Code -->
+              <div class="flex flex-col items-center sm:col-span-5">
+                <div class="rounded-2xl border-2 border-[#064E3B]/15 bg-white p-3.5 shadow-sm">
+                  <div id="checkout-qr-box" class="flex h-44 w-44 items-center justify-center bg-white">
+                    <!-- Dynamic UPI QR renders here -->
+                  </div>
+                </div>
+                <span class="mt-2 text-center text-[11px] font-medium text-slate-500">
+                  Scan with any UPI app (<strong id="checkout-qr-amount" class="text-[#064E3B]">₹99</strong> auto-filled)
+                </span>
+              </div>
+
+              <!-- UPI ID Copy + Mobile Deep Link -->
+              <div class="space-y-3.5 sm:col-span-7">
+                <div class="rounded-2xl border border-slate-200 bg-[#F8FAF9] p-3.5">
+                  <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-500">Merchant UPI ID (<span id="checkout-merchant-label">Pocket Shelf</span>)</span>
+                  <div class="mt-1.5 flex items-center justify-between gap-2">
+                    <span id="checkout-upi-display" class="truncate font-mono text-sm font-bold text-[#064E3B]">pocketshelf@okaxis</span>
+                    <button id="checkout-copy-upi-btn" type="button" class="shrink-0 rounded-xl bg-[#064E3B] px-3.5 py-2 text-xs font-bold text-[#F5DF96] transition-colors hover:bg-[#043528]">
+                      Copy UPI ID
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Mobile-Friendly UPI Deep Link -->
+                <a id="checkout-upi-deeplink" href="#" class="flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#D4AF37] via-[#E5C158] to-[#D4AF37] px-5 py-3.5 text-center text-sm font-extrabold text-[#02241B] shadow-md shadow-[#D4AF37]/25 transition-all hover:brightness-105 active:scale-[0.99]">
+                  <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                  <span id="checkout-upi-btn-text">Open UPI App (GPay / PhonePe / Paytm)</span>
+                </a>
+
+                <p class="text-[11px] leading-relaxed text-slate-500">
+                  On desktop? Simply scan the QR code using your phone's UPI app, then enter your 12-digit UTR below.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 2: Quick Confirmation Form & Instant Unlock -->
+          <form id="checkout-confirm-form" class="rounded-3xl border-2 border-[#064E3B] bg-[#064E3B] p-5 text-white shadow-lg sm:p-6" novalidate>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#D4AF37] text-xs font-extrabold text-[#02241B]">2</span>
+                <h2 class="font-display text-base font-bold text-white">Confirm Payment &amp; Unlock Download</h2>
+              </div>
+              <span class="rounded-lg bg-emerald-400/20 px-2.5 py-1 text-[11px] font-bold text-emerald-200">Instant Redirect</span>
+            </div>
+
+            <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div>
+                <label for="checkout-name" class="mb-1.5 block text-xs font-bold text-[#F5DF96]">Buyer Name <span class="text-[#D4AF37]">*</span></label>
+                <input id="checkout-name" type="text" autocomplete="name" placeholder="e.g., Rohan Verma" class="w-full rounded-xl border border-[#D4AF37]/35 bg-[#043528] px-4 py-3 text-sm text-white placeholder-emerald-200/40 focus:border-[#D4AF37] focus:outline-none focus:ring-2 focus:ring-[#D4AF37]/25" />
+                <p id="err-checkout-name" class="hidden mt-1 text-xs font-semibold text-rose-300">Please enter your name.</p>
+              </div>
+              <div>
+                <label for="checkout-email" class="mb-1.5 block text-xs font-bold text-emerald-100/90">Email <span class="font-normal text-emerald-200/60">(Optional)</span></label>
+                <input id="checkout-email" type="email" autocomplete="email" placeholder="e.g., rohan@email.com" class="w-full rounded-xl border border-[#D4AF37]/25 bg-[#043528] px-4 py-3 text-sm text-white placeholder-emerald-200/40 focus:border-[#D4AF37] focus:outline-none focus:ring-2 focus:ring-[#D4AF37]/25" />
+                <p id="err-checkout-email" class="hidden mt-1 text-xs font-semibold text-rose-300">Please enter a valid email address or leave blank.</p>
+              </div>
+            </div>
+
+            <div class="mt-4">
+              <div class="mb-1.5 flex items-center justify-between">
+                <label for="checkout-utr" class="text-xs font-bold text-[#F5DF96]">12-Digit UTR / UPI Reference Number <span class="text-[#D4AF37]">*</span></label>
+                <span id="utr-digit-counter" class="font-mono text-[11px] font-bold text-emerald-200/80">0 / 12 digits</span>
+              </div>
+              <input id="checkout-utr" type="text" inputmode="numeric" maxlength="12" placeholder="Enter 12-digit UTR (e.g., 432819047512)" class="w-full rounded-xl border border-[#D4AF37]/45 bg-[#02241B] px-4 py-3.5 font-mono text-base font-bold tracking-widest text-white placeholder-emerald-200/30 focus:border-[#D4AF37] focus:outline-none focus:ring-2 focus:ring-[#D4AF37]/25" />
+              <p id="err-checkout-utr" class="hidden mt-1.5 text-xs font-semibold text-rose-300">Please enter an exact 12-digit numeric UTR / UPI Reference Number.</p>
+              <p class="mt-1.5 text-[11px] text-emerald-100/70">Found on your GPay ("UPI transaction ID"), PhonePe ("UTR"), or Paytm ("UPI Ref. No.") payment receipt.</p>
+            </div>
+
+            <button id="checkout-confirm-btn" type="submit" class="mt-5 flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#D4AF37] via-[#E5C158] to-[#D4AF37] px-6 py-4 text-sm font-extrabold text-[#02241B] shadow-xl shadow-black/25 transition-all hover:brightness-105 active:scale-[0.99] sm:text-base">
+              <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              <span>Confirm Payment &amp; Unlock Download</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ======================================================================= -->
+  <!-- VIEW 3: DEDICATED THANK YOU & INSTANT DOWNLOAD PAGE                     -->
+  <!-- ======================================================================= -->
+  <main id="view-thankyou" class="hidden view-animate flex-1 mx-auto w-full max-w-2xl px-4 py-10 sm:px-6 sm:py-14">
+    <div class="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-xl">
+      <!-- Celebration Header -->
+      <div class="bg-gradient-to-b from-[#064E3B] to-[#043528] px-6 py-9 text-center text-white sm:px-10">
+        <div class="relative mx-auto flex h-20 w-20 items-center justify-center">
+          <span class="animate-pulse-ring absolute inset-0 rounded-full bg-emerald-400/35"></span>
+          <div class="animate-check-pop relative flex h-20 w-20 items-center justify-center rounded-full bg-emerald-500 text-white shadow-lg shadow-emerald-500/30">
+            <svg class="h-10 w-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12" />
+            </svg>
+          </div>
+        </div>
+
+        <span class="mt-5 inline-block rounded-full border border-[#D4AF37]/45 bg-[#02241B]/60 px-3.5 py-1 text-[11px] font-bold uppercase tracking-widest text-[#F5DF96]">Order Confirmed • Instant Access</span>
+        <h1 class="mt-3 font-display text-2xl font-extrabold sm:text-3xl">Thank You! Your eBook Is Ready</h1>
+        <p class="mt-2 text-sm text-emerald-100/85">Tap the gold button below to download your PDF right now and save a copy to your device.</p>
+      </div>
+
+      <!-- Download CTA & Order Details -->
+      <div class="p-6 sm:p-8">
+        <button id="thankyou-download-btn" type="button" class="flex w-full items-center justify-center gap-3 rounded-2xl bg-gradient-to-r from-[#D4AF37] via-[#E5C158] to-[#D4AF37] px-6 py-4 text-base font-extrabold text-[#02241B] shadow-lg shadow-[#D4AF37]/25 transition-all hover:scale-[1.01] hover:brightness-105 active:scale-[0.99]">
+          <svg class="h-6 w-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          <span>Download Your eBook PDF Now</span>
+        </button>
+
+        <!-- Helpful Notice if Owner Still Has Placeholder Link -->
+        <div id="thankyou-placeholder-notice" class="hidden mt-4 rounded-2xl border border-amber-300 bg-amber-50 p-4 text-xs leading-relaxed text-amber-950">
+          <p class="font-bold text-amber-900">Owner Setup Reminder — Placeholder Download Link Active:</p>
+          <p class="mt-1">
+            This eBook currently uses a demo placeholder link. Clicking the button above downloads a sample receipt file. To deliver your actual PDF automatically, open <strong>Owner Dashboard → Manage eBooks → Edit</strong> and paste your real Google Drive or direct PDF link.
+          </p>
+        </div>
+
+        <!-- Order Summary Card -->
+        <div class="mt-6 rounded-2xl border border-slate-200 bg-[#F8FAF9] p-5">
+          <div class="mb-3 flex items-center justify-between border-b border-slate-200 pb-2.5">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-[#064E3B]">Order Receipt</span>
+            <span id="ty-order-id" class="rounded-lg bg-[#064E3B] px-2.5 py-1 font-mono text-xs font-bold text-[#F5DF96]">PS-000000</span>
+          </div>
+
+          <dl class="space-y-2.5 text-xs sm:text-sm">
+            <div class="flex justify-between gap-4">
+              <dt class="text-slate-500">Buyer Name</dt>
+              <dd id="ty-buyer-name" class="text-right font-bold text-[#0F172A]">—</dd>
+            </div>
+            <div class="flex justify-between gap-4">
+              <dt class="text-slate-500">eBook Title</dt>
+              <dd id="ty-book-title" class="text-right font-bold text-[#064E3B]">—</dd>
+            </div>
+            <div class="flex justify-between gap-4">
+              <dt class="text-slate-500">Edition</dt>
+              <dd id="ty-edition" class="text-right font-semibold text-slate-800">—</dd>
+            </div>
+            <div class="flex justify-between gap-4">
+              <dt class="text-slate-500">Amount Paid</dt>
+              <dd id="ty-amount" class="text-right font-extrabold text-emerald-700">₹99</dd>
+            </div>
+            <div class="flex justify-between gap-4">
+              <dt class="text-slate-500">UTR / Ref No.</dt>
+              <dd id="ty-utr" class="text-right font-mono font-bold text-slate-800">—</dd>
+            </div>
+            <div class="flex justify-between gap-4">
+              <dt class="text-slate-500">Date &amp; Time</dt>
+              <dd id="ty-date" class="text-right font-medium text-slate-700">—</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Bottom Action Buttons -->
+        <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+          <button id="thankyou-back-store-btn" type="button" class="flex-1 rounded-2xl border border-slate-300 bg-white px-5 py-3.5 text-sm font-bold text-[#064E3B] transition-colors hover:bg-slate-50">
+            Back to Pocket Shelf Store
+          </button>
+          <a id="thankyou-help-link" href="https://t.me/pocketshelf_in" target="_blank" rel="noopener noreferrer" class="flex flex-1 items-center justify-center gap-2 rounded-2xl border border-[#064E3B]/20 bg-emerald-50 px-5 py-3.5 text-sm font-bold text-[#064E3B] transition-colors hover:bg-emerald-100">
+            <span>Need Help? Contact Support</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ======================================================================= -->
+  <!-- VIEW 4: PIN-PROTECTED OWNER ANALYTICS DASHBOARD                         -->
+  <!-- ======================================================================= -->
+  <main id="view-owner" class="hidden view-animate flex-1 mx-auto w-full max-w-6xl px-4 py-8 sm:px-6">
+    <!-- Dashboard Header -->
+    <div class="mb-6 flex flex-col justify-between gap-4 rounded-3xl bg-[#064E3B] p-5 text-white shadow-lg sm:flex-row sm:items-center sm:p-6">
+      <div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="rounded-full bg-[#D4AF37] px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-[#02241B]">Owner Workspace</span>
+          <span id="owner-sync-status" class="inline-flex items-center gap-1.5 rounded-full bg-emerald-400/20 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-200">
+            <span class="h-1.5 w-1.5 rounded-full bg-emerald-300"></span>
+            <span>Connecting...</span>
+          </span>
+        </div>
+        <h1 class="mt-2 font-display text-xl font-extrabold sm:text-2xl">Pocket Shelf — Owner Analytics Dashboard</h1>
+        <p class="mt-0.5 text-xs text-emerald-100/80">Monitor daily &amp; monthly sales, track visitors, manage eBooks, and export your ready-to-host website.</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2.5">
+        <button id="owner-exit-btn" type="button" class="rounded-xl border border-[#D4AF37]/45 bg-[#043528] px-4 py-2.5 text-xs font-bold text-[#F5DF96] transition-colors hover:bg-[#0A664E] hover:text-white">
+          View Live Store
+        </button>
+        <button id="owner-lock-btn" type="button" class="rounded-xl bg-[#02241B] px-4 py-2.5 text-xs font-bold text-rose-300 transition-colors hover:bg-rose-950">
+          Lock Dashboard
+        </button>
+      </div>
+    </div>
+
+    <!-- Owner Dashboard Tabs -->
+    <div class="mb-6 flex flex-wrap gap-2 rounded-2xl border border-slate-200 bg-white p-2 shadow-sm">
+      <button type="button" data-owner-tab="analytics" class="owner-tab-btn rounded-xl bg-[#064E3B] px-4 py-2.5 text-xs font-bold text-[#F5DF96] transition-all sm:text-sm">
+        1. Analytics Overview
+      </button>
+      <button type="button" data-owner-tab="orders" class="owner-tab-btn rounded-xl px-4 py-2.5 text-xs font-bold text-slate-600 transition-all hover:bg-slate-100 sm:text-sm">
+        2. Orders (<span id="tab-orders-count">0</span>)
+      </button>
+      <button type="button" data-owner-tab="ebooks" class="owner-tab-btn rounded-xl px-4 py-2.5 text-xs font-bold text-slate-600 transition-all hover:bg-slate-100 sm:text-sm">
+        3. Manage eBooks (<span id="tab-ebooks-count">2</span>)
+      </button>
+      <button type="button" data-owner-tab="settings" class="owner-tab-btn rounded-xl px-4 py-2.5 text-xs font-bold text-slate-600 transition-all hover:bg-slate-100 sm:text-sm">
+        4. Store &amp; UPI Settings
+      </button>
+    </div>
+
+    <!-- TAB 1: ANALYTICS OVERVIEW -->
+    <section id="owner-panel-analytics" class="space-y-6">
+      <!-- 6 Live KPI Cards -->
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div class="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Today's Visitors</span>
+          <p id="kpi-today-visitors" class="mt-2 font-display text-3xl font-extrabold text-[#064E3B]">0</p>
+          <p class="mt-1 text-xs text-slate-500">Storefront visits recorded today</p>
+        </div>
+
+        <div class="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Total Visitors</span>
+          <p id="kpi-total-visitors" class="mt-2 font-display text-3xl font-extrabold text-[#0F172A]">0</p>
+          <p id="kpi-month-visitors-sub" class="mt-1 text-xs text-slate-500">0 visits this month</p>
+        </div>
+
+        <div class="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Today's Sales</span>
+          <p id="kpi-today-revenue" class="mt-2 font-display text-3xl font-extrabold text-[#064E3B]">₹0</p>
+          <p id="kpi-today-orders-sub" class="mt-1 text-xs font-semibold text-emerald-700">0 orders today</p>
+        </div>
+
+        <div class="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-500">This Month's Sales</span>
+          <p id="kpi-month-revenue" class="mt-2 font-display text-3xl font-extrabold text-[#064E3B]">₹0</p>
+          <p id="kpi-month-orders-sub" class="mt-1 text-xs font-semibold text-emerald-700">0 orders this month</p>
+        </div>
+
+        <div class="rounded-3xl border border-[#D4AF37]/50 bg-[#064E3B] p-5 text-white shadow-md">
+          <span class="text-xs font-bold uppercase tracking-wider text-[#F5DF96]">All-Time Revenue</span>
+          <p id="kpi-alltime-revenue" class="mt-2 font-display text-3xl font-extrabold text-[#D4AF37]">₹0</p>
+          <p id="kpi-alltime-orders-sub" class="mt-1 text-xs text-emerald-100/80">0 total orders completed</p>
+        </div>
+
+        <div class="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Conversion Rate</span>
+          <p id="kpi-conversion-rate" class="mt-2 font-display text-3xl font-extrabold text-[#0F172A]">0.0%</p>
+          <p class="mt-1 text-xs text-slate-500">Orders ÷ Total Visitors</p>
+        </div>
+      </div>
+
+      <!-- Interactive Chart + Top Selling eBooks -->
+      <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <div class="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6 lg:col-span-8">
+          <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+            <div>
+              <h2 class="font-display text-base font-extrabold text-[#0F172A] sm:text-lg">Sales &amp; Visitors Analytics</h2>
+              <p id="chart-subtitle" class="text-xs text-slate-500">Last 7 days daily sales revenue (₹) and store visits</p>
+            </div>
+            <div class="inline-flex rounded-xl border border-slate-200 bg-slate-50 p-1">
+              <button id="chart-mode-daily" type="button" class="rounded-lg bg-[#064E3B] px-3 py-1.5 text-xs font-bold text-[#F5DF96] transition-colors">
+                Last 7 Days Daily Sales
+              </button>
+              <button id="chart-mode-monthly" type="button" class="rounded-lg px-3 py-1.5 text-xs font-bold text-slate-600 transition-colors hover:text-[#0F172A]">
+                Last 6 Months Monthly Sales
+              </button>
+            </div>
+          </div>
+
+          <div class="relative mt-5 h-72 w-full">
+            <canvas id="analytics-chart"></canvas>
+          </div>
+        </div>
+
+        <div class="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6 lg:col-span-4">
+          <h2 class="font-display text-base font-extrabold text-[#0F172A] sm:text-lg">Performance by eBook</h2>
+          <p class="text-xs text-slate-500">Units sold &amp; revenue per edition</p>
+          <div id="top-books-list" class="mt-5 space-y-3.5">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: ORDERS TABLE -->
+    <section id="owner-panel-orders" class="hidden space-y-5">
+      <div class="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+        <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+          <div>
+            <h2 class="font-display text-lg font-extrabold text-[#0F172A]">Customer Orders &amp; UPI Records</h2>
+            <p class="text-xs text-slate-500">Search orders by buyer name, Order ID, eBook title, or 12-digit UTR number.</p>
+          </div>
+          <button id="export-csv-btn" type="button" class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#064E3B] px-4 py-2.5 text-xs font-bold text-[#F5DF96] transition-colors hover:bg-[#043528]">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>Export CSV</span>
+          </button>
+        </div>
+
+        <div class="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div class="flex-1 max-w-md">
+            <input id="orders-search-input" type="text" placeholder="Search buyer, order ID, UTR, eBook, or language..." class="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-2.5 text-xs text-[#0F172A] placeholder-slate-400 focus:border-[#064E3B] focus:bg-white focus:outline-none sm:text-sm" />
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 p-1">
+            <button type="button" data-order-period="all" class="order-period-btn rounded-lg bg-[#064E3B] px-3 py-1.5 text-xs font-bold text-[#F5DF96]">All Time</button>
+            <button type="button" data-order-period="today" class="order-period-btn rounded-lg px-3 py-1.5 text-xs font-bold text-slate-600 hover:text-[#0F172A]">Today</button>
+            <button type="button" data-order-period="month" class="order-period-btn rounded-lg px-3 py-1.5 text-xs font-bold text-slate-600 hover:text-[#0F172A]">This Month</button>
+          </div>
+        </div>
+
+        <div class="mt-5 overflow-x-auto rounded-2xl border border-slate-200">
+          <table class="w-full min-w-[780px] border-collapse text-left text-xs">
+            <thead>
+              <tr class="bg-slate-50 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                <th class="px-4 py-3 border-b border-slate-200">Date &amp; Time</th>
+                <th class="px-4 py-3 border-b border-slate-200">Order ID</th>
+                <th class="px-4 py-3 border-b border-slate-200">Buyer</th>
+                <th class="px-4 py-3 border-b border-slate-200">eBook &amp; Language</th>
+                <th class="px-4 py-3 border-b border-slate-200">Amount</th>
+                <th class="px-4 py-3 border-b border-slate-200">UTR / Ref</th>
+                <th class="px-4 py-3 border-b border-slate-200">Status</th>
+              </tr>
+            </thead>
+            <tbody id="orders-table-body" class="divide-y divide-slate-100 bg-white">
+              <!-- Populated dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: MANAGE EBOOKS (FULL CRUD) -->
+    <section id="owner-panel-ebooks" class="hidden space-y-6">
+      <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <!-- Current eBooks List -->
+        <div class="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6 lg:col-span-5">
+          <h2 class="font-display text-base font-extrabold text-[#0F172A] sm:text-lg">Store Catalog</h2>
+          <p class="mt-0.5 text-xs text-slate-500">Add unlimited multi-niche playbooks or edit existing editions.</p>
+          <div id="owner-ebooks-list" class="mt-4 space-y-3">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Add / Edit eBook Form -->
+        <div class="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6 lg:col-span-7">
+          <div class="flex items-center justify-between gap-2">
+            <h2 id="ebook-crud-heading" class="font-display text-base font-extrabold text-[#0F172A] sm:text-lg">Add New eBook</h2>
+            <button id="ebook-crud-cancel" type="button" class="hidden rounded-lg border border-slate-300 px-3 py-1 text-xs font-bold text-slate-600 hover:bg-slate-50">Cancel Edit</button>
+          </div>
+
+          <form id="ebook-crud-form" class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <input type="hidden" id="crud-id" value="" />
+
+            <div class="sm:col-span-2">
+              <label for="crud-title" class="mb-1 block text-xs font-bold text-slate-700">eBook Title <span class="text-rose-600">*</span></label>
+              <input id="crud-title" type="text" required placeholder="e.g., Exam Revision Mastery Playbook" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-[#0F172A] focus:border-[#064E3B] focus:outline-none" />
+            </div>
+
+            <div>
+              <label for="crud-category" class="mb-1 block text-xs font-bold text-slate-700">Category</label>
+              <select id="crud-category" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-[#0F172A] focus:border-[#064E3B] focus:outline-none">
+                <option value="Online Earning">Online Earning</option>
+                <option value="Skills & Career">Skills &amp; Career</option>
+                <option value="Study & Exams">Study &amp; Exams</option>
+                <option value="Lifestyle">Lifestyle</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="crud-language" class="mb-1 block text-xs font-bold text-slate-700">Language</label>
+              <select id="crud-language" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-[#0F172A] focus:border-[#064E3B] focus:outline-none">
+                <option value="English">English</option>
+                <option value="Hinglish">Hinglish</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="crud-badge" class="mb-1 block text-xs font-bold text-slate-700">Edition Badge Label</label>
+              <input id="crud-badge" type="text" placeholder="e.g., English Edition" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-[#0F172A] focus:border-[#064E3B] focus:outline-none" />
+            </div>
+
+            <div>
+              <label for="crud-pages" class="mb-1 block text-xs font-bold text-slate-700">Length / Format</label>
+              <input id="crud-pages" type="text" placeholder="35+ Pages PDF" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-[#0F172A] focus:border-[#064E3B] focus:outline-none" />
+            </div>
+
+            <div>
+              <label for="crud-price" class="mb-1 block text-xs font-bold text-slate-700">Selling Price (₹) <span class="text-rose-600">*</span></label>
+              <input id="crud-price" type="number" min="1" required placeholder="99" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-[#0F172A] focus:border-[#064E3B] focus:outline-none" />
+            </div>
+
+            <div>
+              <label for="crud-mrp" class="mb-1 block text-xs font-bold text-slate-700">MRP / Original Price (₹) <span class="text-rose-600">*</span></label>
+              <input id="crud-mrp" type="number" min="1" required placeholder="299" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-[#0F172A] focus:border-[#064E3B] focus:outline-none" />
+            </div>
+
+            <div>
+              <label for="crud-theme" class="mb-1 block text-xs font-bold text-slate-700">3D Cover Theme</label>
+              <select id="crud-theme" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-[#0F172A] focus:border-[#064E3B] focus:outline-none">
+                <option value="emerald">Deep Emerald &amp; Gold</option>
+                <option value="navy">Navy Blue &amp; Cyan/Gold</option>
+                <option value="charcoal">Matte Slate &amp; Gold</option>
+                <option value="burgundy">Classic Burgundy &amp; Gold</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="crud-cover-url" class="mb-1 block text-xs font-bold text-slate-700">Custom Cover Image URL (Optional)</label>
+              <input id="crud-cover-url" type="url" placeholder="Leave blank for 3D SVG/CSS cover" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-xs text-[#0F172A] focus:border-[#064E3B] focus:outline-none" />
+            </div>
+
+            <div class="sm:col-span-2">
+              <label for="crud-download-url" class="mb-1 block text-xs font-bold text-[#064E3B]">Direct PDF / Google Drive Link <span class="text-rose-600">*</span></label>
+              <input id="crud-download-url" type="url" required placeholder="https://drive.google.com/file/d/.../view" class="w-full rounded-xl border-2 border-[#064E3B]/35 bg-emerald-50/40 px-3.5 py-2.5 font-mono text-xs text-[#0F172A] focus:border-[#064E3B] focus:outline-none" />
+              <p class="mt-1 text-[11px] text-slate-500">Buyers get instant access to this link on the Thank You page immediately after payment.</p>
+            </div>
+
+            <div class="sm:col-span-2">
+              <label for="crud-razorpay-url" class="mb-1 block text-xs font-bold text-slate-700">Optional Razorpay Payment Link (Shows "Pay Securely Online" Button)</label>
+              <input id="crud-razorpay-url" type="url" placeholder="https://rzp.io/l/... (Leave blank to use built-in Direct UPI Checkout)" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 font-mono text-xs text-[#0F172A] focus:border-[#064E3B] focus:outline-none" />
+            </div>
+
+            <div class="sm:col-span-2">
+              <label for="crud-subtitle" class="mb-1 block text-xs font-bold text-slate-700">Short Description / Subtitle <span class="text-rose-600">*</span></label>
+              <textarea id="crud-subtitle" rows="2" required placeholder="A concise, high-clarity summary of what this guide delivers..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-[#0F172A] focus:border-[#064E3B] focus:outline-none"></textarea>
+            </div>
+
+            <div class="sm:col-span-2">
+              <label for="crud-highlights" class="mb-1 block text-xs font-bold text-slate-700">Bullet Highlights (One per line)</label>
+              <textarea id="crud-highlights" rows="4" placeholder="7 Practical Chapters&#10;Scam Radar Checklist&#10;30-Day Action Plan&#10;Copy-Paste Scripts & Printable Tracker" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-xs text-[#0F172A] focus:border-[#064E3B] focus:outline-none"></textarea>
+            </div>
+
+            <div class="sm:col-span-2">
+              <button id="ebook-crud-submit" type="submit" class="w-full rounded-xl bg-[#064E3B] px-6 py-3 text-sm font-extrabold text-[#F5DF96] shadow-sm transition-colors hover:bg-[#043528] sm:w-auto">
+                Save eBook to Store
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: STORE & UPI SETTINGS + READY-TO-HOST EXPORT -->
+    <section id="owner-panel-settings" class="hidden space-y-6">
+      <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <!-- Settings Form -->
+        <div class="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6 lg:col-span-7">
+          <h2 class="font-display text-lg font-extrabold text-[#0F172A]">Store &amp; UPI Settings</h2>
+          <p class="mt-0.5 text-xs text-slate-500">Update branding, UPI details, social handles, and your 4-digit Owner PIN.</p>
+
+          <form id="owner-settings-form" class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label for="set-store-name" class="mb-1 block text-xs font-bold text-slate-700">Store Name</label>
+              <input id="set-store-name" type="text" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-[#0F172A] focus:border-[#064E3B] focus:outline-none" />
+            </div>
+
+            <div>
+              <label for="set-merchant-name" class="mb-1 block text-xs font-bold text-slate-700">UPI Merchant Name</label>
+              <input id="set-merchant-name" type="text" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-[#0F172A] focus:border-[#064E3B] focus:outline-none" />
+            </div>
+
+            <div class="sm:col-span-2">
+              <label for="set-tagline" class="mb-1 block text-xs font-bold text-slate-700">Hero Tagline</label>
+              <input id="set-tagline" type="text" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-[#0F172A] focus:border-[#064E3B] focus:outline-none" />
+            </div>
+
+            <div class="sm:col-span-2">
+              <label for="set-subtagline" class="mb-1 block text-xs font-bold text-slate-700">Hero Sub-Tagline</label>
+              <input id="set-subtagline" type="text" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-[#0F172A] focus:border-[#064E3B] focus:outline-none" />
+            </div>
+
+            <div class="sm:col-span-2">
+              <label for="set-upi-id" class="mb-1 block text-xs font-bold text-slate-700">Official UPI ID (For Live QR &amp; One-Tap UPI App)</label>
+              <input id="set-upi-id" type="text" required placeholder="yourname@okaxis" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 font-mono text-sm text-[#0F172A] focus:border-[#064E3B] focus:outline-none" />
+            </div>
+
+            <div>
+              <label for="set-instagram" class="mb-1 block text-xs font-bold text-slate-700">Instagram Handle or Full URL</label>
+              <input id="set-instagram" type="text" placeholder="pocketshelf.in" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-[#0F172A] focus:border-[#064E3B] focus:outline-none" />
+            </div>
+
+            <div>
+              <label for="set-telegram" class="mb-1 block text-xs font-bold text-slate-700">Telegram Handle or Full URL</label>
+              <input id="set-telegram" type="text" placeholder="pocketshelf_in" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-[#0F172A] focus:border-[#064E3B] focus:outline-none" />
+            </div>
+
+            <div>
+              <label for="set-email" class="mb-1 block text-xs font-bold text-slate-700">Support Email</label>
+              <input id="set-email" type="email" placeholder="support@pocketshelf.in" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-[#0F172A] focus:border-[#064E3B] focus:outline-none" />
+            </div>
+
+            <div>
+              <label for="set-pin" class="mb-1 block text-xs font-bold text-slate-700">Owner Dashboard 4-Digit PIN</label>
+              <input id="set-pin" type="text" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required placeholder="1234" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 font-mono text-sm font-bold tracking-widest text-[#0F172A] focus:border-[#064E3B] focus:outline-none" />
+            </div>
+
+            <div class="sm:col-span-2 pt-2">
+              <button type="submit" class="w-full rounded-xl bg-[#064E3B] px-6 py-3 text-sm font-extrabold text-[#F5DF96] shadow-sm transition-colors hover:bg-[#043528] sm:w-auto">
+                Save Store Settings
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Export Ready-to-Host Website + Razorpay Redirect URLs -->
+        <div class="space-y-6 lg:col-span-5">
+          <!-- Download Ready-to-Host HTML Card -->
+          <div class="rounded-3xl border-2 border-[#D4AF37]/60 bg-gradient-to-br from-[#064E3B] to-[#02241B] p-6 text-white shadow-lg">
+            <span class="inline-block rounded-full bg-[#D4AF37]/20 px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider text-[#F5DF96]">One-Click Netlify Export</span>
+            <h2 class="mt-3 font-display text-lg font-extrabold text-white">Export Ready-to-Host Store</h2>
+            <p class="mt-1.5 text-xs leading-relaxed text-emerald-100/85">
+              Download a clean, self-contained <code class="rounded bg-white/10 px-1.5 py-0.5 font-mono">index.html</code> file with all your latest Store Settings, UPI ID, PIN, and eBook catalog baked directly inside — ready to drag-and-drop onto Netlify.
+            </p>
+            <button id="download-hosted-html-btn" type="button" class="mt-5 flex w-full items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-r from-[#D4AF37] via-[#E5C158] to-[#D4AF37] px-5 py-3.5 text-sm font-extrabold text-[#02241B] shadow-lg transition-all hover:brightness-105 active:scale-[0.99]">
+              <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>Download Ready-to-Host Website (index.html)</span>
+            </button>
+          </div>
+
+          <!-- Razorpay Post-Payment Auto-Redirect URLs -->
+          <div class="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+            <span class="inline-block rounded-full bg-emerald-50 px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider text-[#064E3B]">Razorpay Auto-Redirect URLs</span>
+            <h3 class="mt-2.5 font-display text-base font-extrabold text-[#0F172A]">Direct Thank You Redirect Links</h3>
+            <p class="mt-1 text-xs leading-relaxed text-slate-500">
+              Paste the matching URL into Razorpay's <strong>Redirect URL after payment</strong> field so verified buyers land automatically on their PDF download page.
+            </p>
+            <div id="redirect-urls-list" class="mt-4 space-y-2.5">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================= -->
+  <!-- FOOTER (RAZORPAY-READY LEGAL MODALS + OWNER DASHBOARD ACCESS)           -->
+  <!-- ======================================================================= -->
+  <footer class="mt-auto border-t border-[#D4AF37]/25 bg-[#02241B] text-emerald-100/80">
+    <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+      <div class="flex flex-col justify-between gap-6 border-b border-white/10 pb-8 md:flex-row md:items-center">
+        <!-- Footer Brand Logo -->
+        <div class="flex items-center gap-3">
+          <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#D4AF37]/50 bg-[#064E3B]">
+            <svg class="h-6 w-6" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="4" y="6" width="6" height="17" rx="1.5" fill="#D4AF37" />
+              <rect x="12" y="9" width="6" height="14" rx="1.5" fill="#10B981" stroke="#D4AF37" stroke-width="1.2" />
+              <path d="M20.5 7.5L26 9L23 23L17.5 21.5L20.5 7.5Z" fill="#F5DF96" />
+              <rect x="3" y="25" width="26" height="2.6" rx="1.3" fill="#D4AF37" />
+            </svg>
+          </div>
+          <div>
+            <p id="footer-store-name" class="font-display text-base font-extrabold text-white">Pocket Shelf</p>
+            <p class="text-xs text-emerald-100/65">Pocket-Sized Playbooks for Big Results • Instant PDF Delivery</p>
+          </div>
+        </div>
+
+        <!-- Social & Owner Links -->
+        <div class="flex flex-wrap items-center gap-2.5 text-xs">
+          <a id="footer-ig-link" href="https://instagram.com/pocketshelf.in" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-white/15 bg-white/5 px-3.5 py-2 font-semibold text-white transition-colors hover:border-[#D4AF37]/60 hover:text-[#F5DF96]">Instagram</a>
+          <a id="footer-tg-link" href="https://t.me/pocketshelf_in" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-white/15 bg-white/5 px-3.5 py-2 font-semibold text-white transition-colors hover:border-[#D4AF37]/60 hover:text-[#F5DF96]">Telegram</a>
+          <button id="footer-owner-btn" type="button" class="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-white/5 px-3.5 py-2 font-semibold text-emerald-100/60 transition-colors hover:border-[#D4AF37]/50 hover:text-[#F5DF96]">
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span>Owner Dashboard</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Legal Policy Modal Triggers (Razorpay-Ready Compliance) -->
+      <div class="mt-6 flex flex-col items-center justify-between gap-4 text-xs text-emerald-100/60 sm:flex-row">
+        <p>© <span id="footer-year">2026</span> <span id="footer-copy-name">Pocket Shelf</span>. All rights reserved.</p>
+        <div class="flex flex-wrap items-center justify-center gap-4">
+          <button type="button" data-legal-modal="privacy" class="transition-colors hover:text-[#F5DF96]">Privacy Policy</button>
+          <button type="button" data-legal-modal="terms" class="transition-colors hover:text-[#F5DF96]">Terms &amp; Conditions</button>
+          <button type="button" data-legal-modal="refund" class="transition-colors hover:text-[#F5DF96]">Refund Policy</button>
+          <button type="button" data-legal-modal="contact" class="transition-colors hover:text-[#F5DF96]">Contact Support</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL 1: LEGAL & SUPPORT POLICY MODAL                                   -->
+  <!-- ======================================================================= -->
+  <div id="modal-legal" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm">
+    <div class="flex max-h-[85vh] w-full max-w-lg flex-col overflow-hidden rounded-3xl bg-white shadow-2xl">
+      <div class="flex items-center justify-between gap-3 bg-[#064E3B] px-6 py-4 text-white">
+        <h3 id="legal-modal-title" class="font-display text-lg font-extrabold">Policy</h3>
+        <button id="legal-close-btn" type="button" aria-label="Close policy dialog" class="rounded-xl p-1.5 text-emerald-100/80 hover:bg-[#043528] hover:text-white">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="legal-modal-body" class="overflow-y-auto px-6 py-5 space-y-3 text-xs leading-relaxed text-slate-600 sm:text-sm">
+        <!-- Populated dynamically -->
+      </div>
+      <div class="border-t border-slate-100 bg-slate-50 px-6 py-3.5 text-right">
+        <button id="legal-ok-btn" type="button" class="rounded-xl bg-[#064E3B] px-5 py-2 text-xs font-bold text-[#F5DF96] hover:bg-[#043528]">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL 2: OWNER PIN LOGIN MODAL                                          -->
+  <!-- ======================================================================= -->
+  <div id="modal-pin" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
+    <div class="w-full max-w-sm overflow-hidden rounded-3xl bg-white shadow-2xl">
+      <div class="bg-[#064E3B] px-6 py-5 text-center text-white">
+        <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#D4AF37]/20 text-[#D4AF37]">
+          <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        </div>
+        <h3 class="mt-3 font-display text-lg font-extrabold">Owner Dashboard Access</h3>
+        <p class="mt-1 text-xs text-emerald-100/80">Enter your 4-digit PIN to view live sales, visitors, and catalog controls.</p>
+      </div>
+
+      <form id="pin-login-form" class="p-6" novalidate>
+        <label for="owner-pin-input" class="mb-1.5 block text-center text-xs font-bold text-slate-600">4-Digit Security PIN</label>
+        <input id="owner-pin-input" type="password" inputmode="numeric" maxlength="4" placeholder="••••" class="w-full rounded-2xl border-2 border-slate-200 px-4 py-3.5 text-center font-mono text-2xl font-extrabold tracking-[0.6em] text-[#064E3B] focus:border-[#064E3B] focus:outline-none" />
+        <p id="pin-error-msg" class="hidden mt-2 text-center text-xs font-semibold text-rose-600">Incorrect PIN. Please try again.</p>
+        <p id="pin-default-hint" class="mt-3 rounded-xl bg-amber-50 px-3 py-2 text-center text-[11px] font-medium text-amber-900">
+          First-time setup PIN is <strong class="font-mono">1234</strong> — change it anytime inside Settings.
+        </p>
+
+        <div class="mt-5 flex gap-2.5">
+          <button id="pin-cancel-btn" type="button" class="flex-1 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-50">Cancel</button>
+          <button type="submit" class="flex-1 rounded-xl bg-[#064E3B] px-4 py-2.5 text-xs font-extrabold text-[#F5DF96] hover:bg-[#043528]">Unlock</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL 3: CUSTOM CONFIRMATION MODAL (NO NATIVE ALERT/CONFIRM)            -->
+  <!-- ======================================================================= -->
+  <div id="modal-confirm" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-[60] flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
+    <div class="w-full max-w-sm rounded-3xl bg-white p-6 shadow-2xl">
+      <h3 id="confirm-title" class="font-display text-base font-extrabold text-[#0F172A]">Confirm Action</h3>
+      <p id="confirm-body" class="mt-2 text-xs leading-relaxed text-slate-600">Are you sure you want to continue?</p>
+      <div class="mt-5 flex justify-end gap-2.5">
+        <button id="confirm-cancel-btn" type="button" class="rounded-xl border border-slate-300 px-4 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50">Cancel</button>
+        <button id="confirm-ok-btn" type="button" class="rounded-xl bg-rose-600 px-4 py-2 text-xs font-bold text-white hover:bg-rose-700">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- NON-BLOCKING TOAST CONTAINER -->
+  <div id="toast-container" class="pointer-events-none fixed right-4 bottom-4 left-4 z-[70] flex flex-col items-center gap-2 sm:left-auto sm:items-end"></div>
+
+  <!-- ======================================================================= -->
+  <!-- APPLICATION LOGIC + REAL-TIME CLOUD SYNC                                -->
+  <!-- ======================================================================= -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      setDoc,
+      deleteDoc,
+      collection,
+      onSnapshot,
+      increment
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    /* ===================================================================== *
+     * LOAD BAKED SEED DATA FROM #pocket-shelf-seed-data                     *
+     * ===================================================================== */
+    function loadSeedData() {
+      const fallback = {
+        settings: {
+          storeName: "Pocket Shelf",
+          tagline: "Pocket-Sized Playbooks for Big Results",
+          subTagline: "Practical, zero-fluff digital guides for students, creators, and modern learners.",
+          merchantName: "Pocket Shelf",
+          upiId: "pocketshelf@okaxis",
+          instagramHandle: "pocketshelf.in",
+          telegramHandle: "pocketshelf_in",
+          supportEmail: "support@pocketshelf.in",
+          ownerPin: "1234"
+        },
+        ebooks: []
+      };
+      try {
+        const el = document.getElementById("pocket-shelf-seed-data");
+        if (!el) return fallback;
+        const parsed = JSON.parse(el.textContent || "{}");
+        return {
+          settings: { ...fallback.settings, ...(parsed.settings || {}) },
+          ebooks: Array.isArray(parsed.ebooks) ? parsed.ebooks : []
+        };
+      } catch (err) {
+        console.warn("Could not parse seed data:", err);
+        return fallback;
+      }
+    }
+
+    const SEED = loadSeedData();
+    const STANDARD_CATEGORIES = ["All", "Online Earning", "Skills & Career", "Study & Exams", "Lifestyle"];
+    const STANDARD_LANGUAGES = ["All Languages", "English", "Hinglish"];
+
+    const FAQ_ITEMS = [
+      {
+        q: "What format are the eBooks delivered in?",
+        a: "Every playbook on Pocket Shelf is delivered as a clean, high-resolution PDF designed specifically for sharp mobile reading as well as printing on A4 paper."
+      },
+      {
+        q: "Does ₹99 include both English and Hinglish editions?",
+        a: "No — each edition is priced individually at ₹99 so you pay only for the exact language you prefer to read. Choose either the English Edition or the Hinglish Edition from the catalog."
+      },
+      {
+        q: "How fast will I get my download link after paying?",
+        a: "Immediately. As soon as you complete your UPI payment and confirm your 12-digit UTR number (or complete checkout via Razorpay), you are redirected directly to the Thank You page with your PDF download button ready."
+      },
+      {
+        q: "Can I read these guides comfortably on my phone?",
+        a: "Yes. All guides are laid out with clear headings, structured checklists, and readable tables so you can read and apply them on any Android phone, iPhone, tablet, or laptop."
+      },
+      {
+        q: "What if I accidentally close the Thank You page or face an issue?",
+        a: "Just reach out to our support team on Telegram or email with your Order ID and 12-digit UTR reference number, and we will promptly resend your PDF link."
+      }
+    ];
+
+    /* ===================================================================== *
+     * APPLICATION STATE                                                     *
+     * ===================================================================== */
+    const state = {
+      settings: { ...SEED.settings },
+      ebooks: SEED.ebooks.map((b) => ({ ...b })),
+      orders: [],
+      visitsByDate: {}, // { 'YYYY-MM-DD': count }
+      activeView: "storefront",
+      categoryFilter: "All",
+      languageFilter: "All Languages",
+      selectedBook: null,
+      forceDirectUpiOnCheckout: false,
+      lastOrder: null,
+      ownerUnlocked: false,
+      activeOwnerTab: "analytics",
+      chartMode: "daily", // 'daily' | 'monthly'
+      orderPeriodFilter: "all", // 'all' | 'today' | 'month'
+      orderSearchQuery: "",
+      cloudConnected: false,
+      visitLoggedThisSession: false
+    };
+
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    let appId = "pocket-shelf-store";
+    let analyticsChartInstance = null;
+    let pendingConfirmAction = null;
+    let initialSettingsSynced = false;
+    let initialEbooksSynced = false;
+
+    /* ===================================================================== *
+     * UTILITY & FORMATTING HELPERS                                          *
+     * ===================================================================== */
+    function getLocalDateKey(dateObj = new Date()) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, "0");
+      const d = String(dateObj.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function getLocalMonthKey(dateObj = new Date()) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, "0");
+      return `${y}-${m}`;
+    }
+
+    function formatShortDate(dateKey) {
+      const p = dateKey.split("-");
+      if (p.length !== 3) return dateKey;
+      const dt = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+      return dt.toLocaleDateString("en-IN", { day: "2-digit", month: "short" });
+    }
+
+    function formatShortMonth(monthKey) {
+      const p = monthKey.split("-");
+      if (p.length !== 2) return monthKey;
+      const dt = new Date(Number(p[0]), Number(p[1]) - 1, 1);
+      return dt.toLocaleDateString("en-IN", { month: "short", year: "2-digit" });
+    }
+
+    function formatDateTime(ts) {
+      return new Date(ts || Date.now()).toLocaleString("en-IN", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+    }
+
+    function formatINR(val) {
+      return "₹" + (Number(val) || 0).toLocaleString("en-IN");
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function calcDiscount(price, mrp) {
+      const p = Number(price) || 0;
+      const m = Number(mrp) || 0;
+      if (m <= p || m <= 0) return 0;
+      return Math.round(((m - p) / m) * 100);
+    }
+
+    function generateOrderId() {
+      return `PS-${Math.floor(100000 + Math.random() * 900000)}`;
+    }
+
+    function normalizeSocialUrl(value, base) {
+      const raw = String(value || "").trim();
+      if (!raw) return base;
+      if (/^https?:\/\//i.test(raw)) return raw;
+      return `${base}${encodeURIComponent(raw.replace(/^@/, ""))}`;
+    }
+
+    function isPlaceholderDownloadUrl(url) {
+      if (!url || !url.trim()) return true;
+      return url.includes("REPLACE_WITH_") || url.includes("example.com");
+    }
+
+    /**
+     * Reliable clipboard copy using document.execCommand('copy') for iframe safety
+     */
+    function copyToClipboard(text) {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+        const ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        return ok;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function showToast(message, type = "success") {
+      const container = document.getElementById("toast-container");
+      if (!container) return;
+      const el = document.createElement("div");
+      const tone =
+        type === "error"
+          ? "border-rose-400 bg-rose-950 text-rose-100"
+          : "border-[#D4AF37]/70 bg-[#064E3B] text-[#F5DF96]";
+      el.className = `pointer-events-auto flex max-w-sm items-center gap-2.5 rounded-2xl border px-4 py-3 text-xs font-semibold shadow-xl transition-all duration-300 ${tone}`;
+      el.innerHTML = `<span class="h-2 w-2 shrink-0 rounded-full ${type === "error" ? "bg-rose-400" : "bg-[#D4AF37]"}"></span><span>${escapeHtml(message)}</span>`;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = "0";
+        el.style.transform = "translateY(8px)";
+        setTimeout(() => el.remove(), 300);
+      }, 3200);
+    }
+
+    function openConfirmDialog(title, body, okLabel, onConfirm) {
+      document.getElementById("confirm-title").textContent = title;
+      document.getElementById("confirm-body").textContent = body;
+      document.getElementById("confirm-ok-btn").textContent = okLabel || "Confirm";
+      pendingConfirmAction = onConfirm;
+      document.getElementById("modal-confirm").classList.remove("hidden");
+    }
+
+    function closeConfirmDialog() {
+      pendingConfirmAction = null;
+      document.getElementById("modal-confirm").classList.add("hidden");
+    }
+
+    /* ===================================================================== *
+     * FIREBASE CLOUD SYNC (STRICT PATHS, AUTH FIRST, SIMPLE QUERIES)        *
+     * ===================================================================== */
+    function updateSyncBadge(connected, label) {
+      state.cloudConnected = connected;
+      const badge = document.getElementById("owner-sync-status");
+      if (!badge) return;
+      if (connected) {
+        badge.className = "inline-flex items-center gap-1.5 rounded-full bg-emerald-400/20 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-200";
+        badge.innerHTML = `<span class="h-1.5 w-1.5 rounded-full bg-emerald-300"></span><span>${escapeHtml(label || "Cloud Sync Active")}</span>`;
+      } else {
+        badge.className = "inline-flex items-center gap-1.5 rounded-full bg-amber-400/20 px-2.5 py-0.5 text-[11px] font-semibold text-amber-200";
+        badge.innerHTML = `<span class="h-1.5 w-1.5 rounded-full bg-amber-300"></span><span>${escapeHtml(label || "Standalone Mode")}</span>`;
+      }
+    }
+
+    async function initCloudSync() {
+      appId = typeof __app_id !== "undefined" ? __app_id : "pocket-shelf-store";
+      let firebaseConfig = null;
+
+      try {
+        if (typeof __firebase_config !== "undefined" && __firebase_config) {
+          firebaseConfig = typeof __firebase_config === "string"
+            ? JSON.parse(__firebase_config)
+            : __firebase_config;
+        }
+      } catch (err) {
+        console.warn("Config parse skipped, running standalone:", err);
+      }
+
+      if (!firebaseConfig || !firebaseConfig.apiKey) {
+        updateSyncBadge(false, "Standalone Mode");
+        recordVisitInMemory();
+        handleUrlRedirectParams();
+        return;
+      }
+
+      try {
+        const app = initializeApp(firebaseConfig);
+        db = getFirestore(app);
+        auth = getAuth(app);
+
+        // RULE 3: Authenticate FIRST before any Firestore operation
+        if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+          try {
+            const cred = await signInWithCustomToken(auth, __initial_auth_token);
+            currentUser = cred.user;
+          } catch (tokenErr) {
+            const cred = await signInAnonymously(auth);
+            currentUser = cred.user;
+          }
+        } else {
+          const cred = await signInAnonymously(auth);
+          currentUser = cred.user;
+        }
+
+        if (!currentUser) {
+          updateSyncBadge(false, "Standalone Mode");
+          recordVisitInMemory();
+          handleUrlRedirectParams();
+          return;
+        }
+
+        updateSyncBadge(true, "Cloud Sync Active");
+        attachCloudListeners();
+        await logVisitToCloud();
+        handleUrlRedirectParams();
+      } catch (err) {
+        console.error("Cloud sync init failed:", err);
+        updateSyncBadge(false, "Standalone Mode");
+        recordVisitInMemory();
+        handleUrlRedirectParams();
+      }
+    }
+
+    function recordVisitInMemory() {
+      if (state.visitLoggedThisSession) return;
+      state.visitLoggedThisSession = true;
+      const todayKey = getLocalDateKey();
+      state.visitsByDate[todayKey] = (state.visitsByDate[todayKey] || 0) + 1;
+      if (state.activeView === "owner") renderOwnerAnalytics();
+    }
+
+    async function logVisitToCloud() {
+      if (state.visitLoggedThisSession || !db || !currentUser) return;
+      state.visitLoggedThisSession = true;
+      const todayKey = getLocalDateKey();
+      try {
+        const ref = doc(db, "artifacts", appId, "public", "data", "visits", todayKey);
+        await setDoc(ref, { date: todayKey, count: increment(1), updatedAt: Date.now() }, { merge: true });
+      } catch (err) {
+        state.visitsByDate[todayKey] = (state.visitsByDate[todayKey] || 0) + 1;
+      }
+    }
+
+    function attachCloudListeners() {
+      if (!db || !currentUser) return;
+
+      // 1. Settings listener
+      onSnapshot(
+        collection(db, "artifacts", appId, "public", "data", "settings"),
+        async (snapshot) => {
+          const mainDoc = snapshot.docs.find((d) => d.id === "main");
+          if (mainDoc) {
+            state.settings = { ...SEED.settings, ...mainDoc.data() };
+            initialSettingsSynced = true;
+            renderBranding();
+            if (state.activeView === "checkout" && state.selectedBook) {
+              populateCheckoutView(state.selectedBook);
+            }
+            if (state.activeView === "owner") populateOwnerSettingsForm();
+          } else if (!initialSettingsSynced) {
+            initialSettingsSynced = true;
+            try {
+              await setDoc(doc(db, "artifacts", appId, "public", "data", "settings", "main"), SEED.settings);
+            } catch (e) {}
+          }
+        },
+        (error) => {
+          console.error("Settings sync error:", error);
+          updateSyncBadge(false, "Sync Paused");
+        }
+      );
+
+      // 2. eBooks listener
+      onSnapshot(
+        collection(db, "artifacts", appId, "public", "data", "ebooks"),
+        async (snapshot) => {
+          if (snapshot.empty && !initialEbooksSynced) {
+            initialEbooksSynced = true;
+            for (const book of SEED.ebooks) {
+              try {
+                await setDoc(doc(db, "artifacts", appId, "public", "data", "ebooks", book.id), book);
+              } catch (e) {}
+            }
+            return;
+          }
+          initialEbooksSynced = true;
+          const list = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
+          list.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+          state.ebooks = list;
+          renderFilters();
+          renderCatalog();
+          if (state.activeView === "owner") {
+            renderOwnerEbooksList();
+            renderRedirectUrlsList();
+            renderOwnerAnalytics();
+          }
+          if (state.activeView === "thankyou" && state.lastOrder) {
+            const fresh = state.ebooks.find((b) => b.id === state.lastOrder.bookId);
+            if (fresh) {
+              state.lastOrder.downloadUrl = fresh.downloadUrl;
+              renderThankYouView(state.lastOrder);
+            }
+          }
+        },
+        (error) => console.error("eBooks sync error:", error)
+      );
+
+      // 3. Orders listener (sorted in JS memory — no compound Firestore queries)
+      onSnapshot(
+        collection(db, "artifacts", appId, "public", "data", "orders"),
+        (snapshot) => {
+          const list = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
+          list.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+          state.orders = list;
+          document.getElementById("tab-orders-count").textContent = String(list.length);
+          if (state.activeView === "owner") {
+            renderOwnerAnalytics();
+            renderOrdersTable();
+          }
+        },
+        (error) => console.error("Orders sync error:", error)
+      );
+
+      // 4. Visits listener
+      onSnapshot(
+        collection(db, "artifacts", appId, "public", "data", "visits"),
+        (snapshot) => {
+          const map = {};
+          snapshot.docs.forEach((d) => {
+            const data = d.data();
+            map[data.date || d.id] = Number(data.count) || 0;
+          });
+          state.visitsByDate = map;
+          if (state.activeView === "owner") renderOwnerAnalytics();
+        },
+        (error) => console.error("Visits sync error:", error)
+      );
+    }
+
+    /* ===================================================================== *
+     * VIEW SWITCHING & EXTERNAL GATEWAY REDIRECT (?thankyou=1&bookId=...)   *
+     * ===================================================================== */
+    function switchView(viewName) {
+      state.activeView = viewName;
+      ["storefront", "checkout", "thankyou", "owner"].forEach((key) => {
+        const el = document.getElementById(`view-${key}`);
+        if (el) el.classList.toggle("hidden", key !== viewName);
+      });
+
+      const desktopNav = document.getElementById("desktop-nav");
+      if (desktopNav) {
+        desktopNav.classList.toggle("hidden", viewName !== "storefront");
+        desktopNav.classList.toggle("md:flex", viewName === "storefront");
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function handleUrlRedirectParams() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get("thankyou") === "1") {
+          const bookId = params.get("bookId");
+          const book = state.ebooks.find((b) => b.id === bookId) || state.ebooks[0];
+          if (book) {
+            const orderObj = {
+              orderId: params.get("orderId") || generateOrderId(),
+              buyerName: params.get("name") || "Verified Reader",
+              buyerEmail: params.get("email") || "",
+              bookId: book.id,
+              bookTitle: book.title,
+              editionBadge: book.editionBadge || book.language,
+              language: book.language || "English",
+              amount: Number(book.price) || 99,
+              utr: params.get("utr") || "ONLINE-VERIFIED",
+              downloadUrl: book.downloadUrl,
+              timestamp: Date.now()
+            };
+            state.lastOrder = orderObj;
+            renderThankYouView(orderObj);
+            switchView("thankyou");
+          }
+        }
+      } catch (err) {
+        console.warn("Query param handling skipped:", err);
+      }
+    }
+
+    /* ===================================================================== *
+     * STOREFRONT RENDERING                                                  *
+     * ===================================================================== */
+    function renderBranding() {
+      const s = state.settings;
+      const storeName = s.storeName || "Pocket Shelf";
+      const igUrl = normalizeSocialUrl(s.instagramHandle || "pocketshelf.in", "https://instagram.com/");
+      const tgUrl = normalizeSocialUrl(s.telegramHandle || "pocketshelf_in", "https://t.me/");
+
+      document.title = `${storeName} — ${s.tagline || "Pocket-Sized Playbooks for Big Results"}`;
+      document.getElementById("nav-store-name").textContent = storeName;
+      document.getElementById("footer-store-name").textContent = storeName;
+      document.getElementById("footer-copy-name").textContent = storeName;
+      document.getElementById("footer-year").textContent = String(new Date().getFullYear());
+
+      const heroTagline = document.getElementById("hero-tagline");
+      const rawTag = s.tagline || "Pocket-Sized Playbooks for Big Results";
+      if (rawTag.includes("Big Results")) {
+        const [before, after] = rawTag.split("Big Results");
+        heroTagline.innerHTML = `${escapeHtml(before)}<span class="bg-gradient-to-r from-[#F5DF96] via-[#E5C158] to-[#D4AF37] bg-clip-text text-transparent">Big Results</span>${escapeHtml(after)}`;
+      } else {
+        heroTagline.textContent = rawTag;
+      }
+
+      document.getElementById("hero-subtagline").textContent =
+        s.subTagline || "Practical, zero-fluff digital guides for students, creators, and modern learners.";
+
+      document.getElementById("nav-support-link").href = tgUrl;
+      document.getElementById("footer-tg-link").href = tgUrl;
+      document.getElementById("thankyou-help-link").href = tgUrl;
+      document.getElementById("footer-ig-link").href = igUrl;
+
+      const pinHint = document.getElementById("pin-default-hint");
+      if (pinHint) {
+        pinHint.classList.toggle("hidden", String(s.ownerPin) !== "1234");
+      }
+    }
+
+    function renderFilters() {
+      const catBar = document.getElementById("category-filter-bar");
+      const langBar = document.getElementById("language-filter-bar");
+      if (!catBar || !langBar) return;
+
+      const categories = new Set(STANDARD_CATEGORIES);
+      state.ebooks.forEach((b) => {
+        if (b.category) categories.add(b.category);
+      });
+
+      catBar.innerHTML = Array.from(categories)
+        .map((cat) => {
+          const active = state.categoryFilter === cat;
+          return `
+            <button type="button" data-filter-cat="${escapeHtml(cat)}" class="rounded-xl px-3.5 py-2 text-xs font-bold transition-all ${
+              active
+                ? "bg-[#064E3B] text-[#F5DF96] shadow-sm"
+                : "bg-slate-100/80 text-slate-600 hover:bg-emerald-50 hover:text-[#064E3B]"
+            }">
+              ${escapeHtml(cat)}
+            </button>
+          `;
+        })
+        .join("");
+
+      const languages = new Set(STANDARD_LANGUAGES);
+      state.ebooks.forEach((b) => {
+        if (b.language) languages.add(b.language);
+      });
+
+      langBar.innerHTML = Array.from(languages)
+        .map((lang) => {
+          const active = state.languageFilter === lang;
+          return `
+            <button type="button" data-filter-lang="${escapeHtml(lang)}" class="rounded-xl px-3.5 py-2 text-xs font-bold transition-all ${
+              active
+                ? "bg-[#064E3B] text-[#F5DF96] shadow-sm"
+                : "bg-slate-100/80 text-slate-600 hover:bg-emerald-50 hover:text-[#064E3B]"
+            }">
+              ${escapeHtml(lang)}
+            </button>
+          `;
+        })
+        .join("");
+    }
+
+    function buildBookCover(book) {
+      const themes = {
+        emerald: {
+          bg: "from-[#0A664E] via-[#064E3B] to-[#02241B]",
+          border: "border-[#D4AF37]/60",
+          badge: "bg-[#D4AF37] text-[#02241B]",
+          accent: "text-[#F5DF96]",
+          line: "border-[#D4AF37]/30",
+          svgStroke: "#D4AF37"
+        },
+        navy: {
+          bg: "from-[#12345B] via-[#0B2240] to-[#061326]",
+          border: "border-cyan-400/50",
+          badge: "bg-cyan-400 text-[#061326]",
+          accent: "text-cyan-300",
+          line: "border-cyan-400/30",
+          svgStroke: "#38BDF8"
+        },
+        charcoal: {
+          bg: "from-[#27313C] via-[#171E26] to-[#0B0F14]",
+          border: "border-[#D4AF37]/50",
+          badge: "bg-[#D4AF37] text-[#0B0F14]",
+          accent: "text-[#F5DF96]",
+          line: "border-[#D4AF37]/30",
+          svgStroke: "#D4AF37"
+        },
+        burgundy: {
+          bg: "from-[#631B2D] via-[#45111E] to-[#260810]",
+          border: "border-[#D4AF37]/55",
+          badge: "bg-[#D4AF37] text-[#260810]",
+          accent: "text-[#F5DF96]",
+          line: "border-[#D4AF37]/30",
+          svgStroke: "#D4AF37"
+        }
+      };
+
+      const t = themes[book.coverTheme] || themes.emerald;
+      const storeName = state.settings.storeName || "Pocket Shelf";
+
+      const cssCover = `
+        <div class="relative mx-auto flex h-64 w-44 shrink-0 flex-col justify-between overflow-hidden rounded-r-xl rounded-l-sm border bg-gradient-to-br p-4 text-white shadow-[10px_14px_26px_rgba(6,78,59,0.22)] transition-transform duration-300 group-hover:-translate-y-1 ${t.bg} ${t.border}">
+          <!-- Book Spine Highlight -->
+          <div class="pointer-events-none absolute inset-y-0 left-0 w-3 bg-gradient-to-r from-black/50 via-white/10 to-transparent"></div>
+          <div class="pointer-events-none absolute inset-2 rounded-lg border ${t.line}"></div>
+          <div class="relative z-10 pl-1.5">
+            <span class="inline-block rounded px-2 py-0.5 text-[9px] font-extrabold uppercase tracking-wider ${t.badge}">
+              ${escapeHtml(book.editionBadge || book.language || "PDF")}
+            </span>
+            <p class="mt-3 font-display text-sm font-extrabold leading-snug text-white">
+              ${escapeHtml(book.title)}
+            </p>
+            <p class="mt-1.5 text-[9px] font-semibold uppercase tracking-wider ${t.accent}">
+              ${escapeHtml(book.category || "Playbook")}
+            </p>
+          </div>
+          <!-- Decorative Mini Chart Icon -->
+          <div class="relative z-10 pl-1.5 opacity-85">
+            <svg class="h-10 w-full" viewBox="0 0 120 40" fill="none" aria-hidden="true">
+              <path d="M4 34L30 22L54 27L88 10L114 14" stroke="${t.svgStroke}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="88" cy="10" r="3" fill="${t.svgStroke}"/>
+            </svg>
+          </div>
+          <div class="relative z-10 flex items-center justify-between border-t pl-1.5 pt-2 ${t.line}">
+            <span class="text-[8px] font-bold uppercase tracking-widest ${t.accent}">${escapeHtml(storeName)}</span>
+            <span class="text-[9px] font-bold text-white/90">${escapeHtml(book.pages || "PDF")}</span>
+          </div>
+        </div>
+      `;
+
+      if (book.coverImageUrl && book.coverImageUrl.trim()) {
+        return `
+          <div class="relative mx-auto h-64 w-44 shrink-0 overflow-hidden rounded-xl border border-slate-200 bg-[#064E3B] shadow-md">
+            <img
+              src="${escapeHtml(book.coverImageUrl.trim())}"
+              alt="${escapeHtml(book.title)}"
+              class="h-full w-full object-cover"
+              onerror="this.parentElement.outerHTML = decodeURIComponent('${encodeURIComponent(cssCover)}')"
+            />
+          </div>
+        `;
+      }
+      return cssCover;
+    }
+
+    function renderCatalog() {
+      const grid = document.getElementById("catalog-grid");
+      const countEl = document.getElementById("catalog-count-label");
+      const tabCountEl = document.getElementById("tab-ebooks-count");
+      if (!grid) return;
+
+      if (tabCountEl) tabCountEl.textContent = String(state.ebooks.length);
+
+      const filtered = state.ebooks.filter((b) => {
+        const catOk =
+          state.categoryFilter === "All" ||
+          (b.category || "").toLowerCase() === state.categoryFilter.toLowerCase();
+        const langOk =
+          state.languageFilter === "All Languages" ||
+          (b.language || "").toLowerCase() === state.languageFilter.toLowerCase();
+        return catOk && langOk;
+      });
+
+      if (countEl) countEl.textContent = String(filtered.length);
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full rounded-3xl border border-slate-200 bg-white p-10 text-center shadow-sm">
+            <p class="font-display text-base font-bold text-[#0F172A]">More guides coming soon in this category!</p>
+            <p class="mt-1 text-xs text-slate-500">Switch filters to "All" to browse our currently available playbooks.</p>
+            <button id="reset-catalog-filters-btn" type="button" class="mt-4 rounded-xl bg-[#064E3B] px-5 py-2.5 text-xs font-bold text-[#F5DF96] hover:bg-[#043528]">Show All Playbooks</button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered
+        .map((book) => {
+          const discount = calcDiscount(book.price, book.mrp);
+          const highlights = Array.isArray(book.highlights) ? book.highlights.slice(0, 4) : [];
+          return `
+            <article class="group flex flex-col justify-between rounded-3xl border border-slate-200/90 bg-white p-5 shadow-sm transition-all duration-200 hover:border-[#D4AF37]/80 hover:shadow-xl sm:p-6">
+              <div>
+                <!-- Category & Language Badges -->
+                <div class="mb-5 flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="rounded-full bg-[#064E3B] px-3 py-1 text-[11px] font-bold text-[#F5DF96]">${escapeHtml(book.editionBadge || book.language)}</span>
+                    <span class="rounded-full border border-slate-200 bg-[#F8FAF9] px-2.5 py-1 text-[11px] font-bold text-slate-600">${escapeHtml(book.category || "Guide")}</span>
+                  </div>
+                  ${discount > 0 ? `<span class="rounded-lg bg-emerald-100 px-2.5 py-1 text-[11px] font-extrabold text-[#064E3B]">${discount}% OFF</span>` : ""}
+                </div>
+
+                <!-- Cover + Details -->
+                <div class="flex flex-col items-center gap-5 sm:flex-row sm:items-start">
+                  ${buildBookCover(book)}
+                  <div class="flex-1 text-center sm:text-left">
+                    <h3 class="font-display text-xl font-extrabold leading-snug text-[#0F172A]">${escapeHtml(book.title)}</h3>
+                    <p class="mt-2 text-xs leading-relaxed text-slate-600 sm:text-sm">${escapeHtml(book.subtitle || "")}</p>
+
+                    <!-- Bullet Highlights -->
+                    <ul class="mt-4 space-y-1.5 text-left text-xs text-slate-700">
+                      ${highlights
+                        .map(
+                          (item) => `
+                            <li class="flex items-start gap-2">
+                              <svg class="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#064E3B]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                              <span>${escapeHtml(item)}</span>
+                            </li>
+                          `
+                        )
+                        .join("")}
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Price + Buy CTA -->
+              <div class="mt-6 flex flex-col items-center justify-between gap-4 border-t border-slate-100 pt-5 sm:flex-row">
+                <div class="text-center sm:text-left">
+                  <div class="flex items-baseline justify-center gap-2 sm:justify-start">
+                    <span class="font-display text-2xl font-extrabold text-[#064E3B]">${formatINR(book.price)}</span>
+                    ${Number(book.mrp) > Number(book.price) ? `<span class="text-sm font-medium text-slate-400 line-through">${formatINR(book.mrp)}</span>` : ""}
+                  </div>
+                  <span class="text-[11px] font-semibold text-emerald-700">Single Edition • Instant PDF</span>
+                </div>
+
+                <button
+                  type="button"
+                  data-buy-book-id="${escapeHtml(book.id)}"
+                  class="w-full rounded-2xl bg-gradient-to-r from-[#D4AF37] via-[#E5C158] to-[#D4AF37] px-6 py-3.5 text-sm font-extrabold text-[#02241B] shadow-md shadow-[#D4AF37]/25 transition-all hover:brightness-105 active:scale-[0.99] sm:w-auto"
+                >
+                  Buy Now — ${formatINR(book.price)}
+                </button>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    function renderFaq() {
+      const list = document.getElementById("faq-list");
+      if (!list) return;
+      list.innerHTML = FAQ_ITEMS.map(
+        (item, idx) => `
+          <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+            <button type="button" data-faq-btn="${idx}" aria-expanded="false" class="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-sm font-bold text-[#0F172A] transition-colors hover:bg-slate-50">
+              <span>${escapeHtml(item.q)}</span>
+              <svg data-faq-icon="${idx}" class="h-5 w-5 shrink-0 text-[#D4AF37] transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div data-faq-body="${idx}" class="hidden border-t border-slate-100 px-5 py-4 text-xs leading-relaxed text-slate-600 sm:text-sm">
+              ${escapeHtml(item.a)}
+            </div>
+          </div>
+        `
+      ).join("");
+    }
+
+    /* ===================================================================== *
+     * DEDICATED CHECKOUT PAGE & DYNAMIC UPI QR                              *
+     * ===================================================================== */
+    function buildUpiUri(book) {
+      const pa = encodeURIComponent((state.settings.upiId || "pocketshelf@okaxis").trim());
+      const pn = encodeURIComponent((state.settings.merchantName || state.settings.storeName || "Pocket Shelf").trim());
+      const am = encodeURIComponent(String(book.price));
+      const tn = encodeURIComponent(`${book.title} (${book.language || "PDF"})`.slice(0, 50));
+      return `upi://pay?pa=${pa}&pn=${pn}&am=${am}&cu=INR&tn=${tn}`;
+    }
+
+    function renderQrCode(upiUri) {
+      const box = document.getElementById("checkout-qr-box");
+      if (!box) return;
+      box.innerHTML = "";
+
+      try {
+        if (typeof QRCode !== "undefined") {
+          new QRCode(box, {
+            text: upiUri,
+            width: 176,
+            height: 176,
+            colorDark: "#064E3B",
+            colorLight: "#ffffff",
+            correctLevel: QRCode.CorrectLevel.M
+          });
+          return;
+        }
+      } catch (err) {
+        console.warn("QRCode.js unavailable, using fallback QR:", err);
+      }
+
+      const img = document.createElement("img");
+      img.src = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&color=064E3B&data=${encodeURIComponent(upiUri)}`;
+      img.alt = "UPI Payment QR Code";
+      img.className = "h-44 w-44 rounded-lg";
+      img.onerror = () => {
+        box.innerHTML = `<p class="p-3 text-center text-xs font-semibold text-slate-600">Tap "Copy UPI ID" or "Open UPI App" to complete payment.</p>`;
+      };
+      box.appendChild(img);
+    }
+
+    function populateCheckoutView(book) {
+      const discount = calcDiscount(book.price, book.mrp);
+      const upiUri = buildUpiUri(book);
+      const hasCustomRazorpay = Boolean(book.razorpayLink && book.razorpayLink.trim());
+      const showRazorpayMode = hasCustomRazorpay && !state.forceDirectUpiOnCheckout;
+
+      document.getElementById("checkout-edition-badge").textContent = book.editionBadge || book.language;
+      document.getElementById("checkout-category-tag").textContent = book.category || "Digital Playbook";
+      document.getElementById("checkout-title").textContent = book.title;
+      document.getElementById("checkout-pages").textContent = `${book.pages || "PDF Guide"} • Single Edition`;
+      document.getElementById("checkout-mrp").textContent = formatINR(book.mrp);
+      document.getElementById("checkout-savings").textContent = discount > 0 ? `${discount}% OFF` : "Reader Price";
+      document.getElementById("checkout-price").textContent = formatINR(book.price);
+
+      const highlights = Array.isArray(book.highlights) ? book.highlights : [];
+      document.getElementById("checkout-highlights").innerHTML = highlights
+        .map(
+          (h) => `
+            <li class="flex items-start gap-2">
+              <svg class="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#064E3B]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>${escapeHtml(h)}</span>
+            </li>
+          `
+        )
+        .join("");
+
+      const rzpBox = document.getElementById("checkout-razorpay-mode");
+      const upiBox = document.getElementById("checkout-upi-mode");
+      rzpBox.classList.toggle("hidden", !showRazorpayMode);
+      upiBox.classList.toggle("hidden", showRazorpayMode);
+
+      if (showRazorpayMode) {
+        document.getElementById("checkout-razorpay-primary-btn").href = book.razorpayLink.trim();
+        document.getElementById("checkout-razorpay-btn-label").textContent = `Pay Securely Online — ${formatINR(book.price)}`;
+        document.getElementById("checkout-upi-notice").classList.add("hidden");
+      } else {
+        document.getElementById("checkout-qr-amount").textContent = formatINR(book.price);
+        document.getElementById("checkout-merchant-label").textContent = state.settings.merchantName || state.settings.storeName || "Pocket Shelf";
+        document.getElementById("checkout-upi-display").textContent = state.settings.upiId || "pocketshelf@okaxis";
+        document.getElementById("checkout-upi-deeplink").href = upiUri;
+
+        const isPlaceholderUpi = (state.settings.upiId || "").trim().toLowerCase() === "pocketshelf@okaxis";
+        document.getElementById("checkout-upi-notice").classList.toggle("hidden", !isPlaceholderUpi);
+        renderQrCode(upiUri);
+      }
+    }
+
+    function openCheckoutView(bookId) {
+      const book = state.ebooks.find((b) => b.id === bookId);
+      if (!book) return;
+      state.selectedBook = book;
+      state.forceDirectUpiOnCheckout = false;
+
+      document.getElementById("checkout-utr").value = "";
+      document.getElementById("utr-digit-counter").textContent = "0 / 12 digits";
+      ["err-checkout-name", "err-checkout-email", "err-checkout-utr"].forEach((id) =>
+        document.getElementById(id).classList.add("hidden")
+      );
+
+      switchView("checkout");
+      populateCheckoutView(book);
+    }
+
+    async function handleConfirmPaymentAndUnlock(e) {
+      e.preventDefault();
+      if (!state.selectedBook) return;
+
+      const name = document.getElementById("checkout-name").value.trim();
+      const email = document.getElementById("checkout-email").value.trim();
+      const utr = document.getElementById("checkout-utr").value.replace(/\D/g, "").trim();
+
+      let valid = true;
+      if (name.length < 2) {
+        document.getElementById("err-checkout-name").classList.remove("hidden");
+        valid = false;
+      } else {
+        document.getElementById("err-checkout-name").classList.add("hidden");
+      }
+
+      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        document.getElementById("err-checkout-email").classList.remove("hidden");
+        valid = false;
+      } else {
+        document.getElementById("err-checkout-email").classList.add("hidden");
+      }
+
+      if (!/^\d{12}$/.test(utr)) {
+        document.getElementById("err-checkout-utr").classList.remove("hidden");
+        valid = false;
+      } else {
+        document.getElementById("err-checkout-utr").classList.add("hidden");
+      }
+
+      if (!valid) {
+        showToast("Please enter your name and a valid 12-digit UTR number.", "error");
+        return;
+      }
+
+      const btn = document.getElementById("checkout-confirm-btn");
+      btn.disabled = true;
+      btn.classList.add("opacity-75");
+
+      const now = Date.now();
+      const orderRecord = {
+        orderId: generateOrderId(),
+        buyerName: name,
+        buyerEmail: email,
+        bookId: state.selectedBook.id,
+        bookTitle: state.selectedBook.title,
+        editionBadge: state.selectedBook.editionBadge || state.selectedBook.language || "PDF",
+        language: state.selectedBook.language || "English",
+        amount: Number(state.selectedBook.price) || 99,
+        utr,
+        status: "Unlocked",
+        downloadUrl: state.selectedBook.downloadUrl || "",
+        dateKey: getLocalDateKey(new Date(now)),
+        monthKey: getLocalMonthKey(new Date(now)),
+        timestamp: now
+      };
+
+      try {
+        if (db && currentUser) {
+          await setDoc(doc(db, "artifacts", appId, "public", "data", "orders", orderRecord.orderId), orderRecord);
+        } else {
+          state.orders.unshift({ id: orderRecord.orderId, ...orderRecord });
+          document.getElementById("tab-orders-count").textContent = String(state.orders.length);
+        }
+      } catch (err) {
+        console.warn("Order saved in session fallback:", err);
+        state.orders.unshift({ id: orderRecord.orderId, ...orderRecord });
+      } finally {
+        btn.disabled = false;
+        btn.classList.remove("opacity-75");
+      }
+
+      state.lastOrder = orderRecord;
+      renderThankYouView(orderRecord);
+      switchView("thankyou");
+      showToast("Payment confirmed! Your PDF download is unlocked.");
+    }
+
+    /* ===================================================================== *
+     * THANK YOU & INSTANT DOWNLOAD VIEW                                     *
+     * ===================================================================== */
+    function renderThankYouView(order) {
+      document.getElementById("ty-order-id").textContent = order.orderId;
+      document.getElementById("ty-buyer-name").textContent = order.buyerName || "Reader";
+      document.getElementById("ty-book-title").textContent = order.bookTitle;
+      document.getElementById("ty-edition").textContent = order.editionBadge || order.language || "PDF Edition";
+      document.getElementById("ty-amount").textContent = formatINR(order.amount);
+      document.getElementById("ty-utr").textContent = order.utr;
+      document.getElementById("ty-date").textContent = formatDateTime(order.timestamp);
+
+      const isPlaceholder = isPlaceholderDownloadUrl(order.downloadUrl);
+      document.getElementById("thankyou-placeholder-notice").classList.toggle("hidden", !isPlaceholder);
+
+      const dlBtn = document.getElementById("thankyou-download-btn");
+      dlBtn.onclick = () => {
+        if (!isPlaceholder) {
+          window.open(order.downloadUrl, "_blank", "noopener,noreferrer");
+          showToast("Opening your eBook PDF download...");
+        } else {
+          const receipt = [
+            `==============================================`,
+            `${state.settings.storeName} — DIGITAL ORDER RECEIPT`,
+            `==============================================`,
+            `Order ID: ${order.orderId}`,
+            `Buyer: ${order.buyerName}`,
+            `eBook: ${order.bookTitle}`,
+            `Edition: ${order.editionBadge}`,
+            `Amount Paid: ${formatINR(order.amount)}`,
+            `UTR Ref: ${order.utr}`,
+            `Date: ${formatDateTime(order.timestamp)}`,
+            ``,
+            `[OWNER SETUP NOTE]`,
+            `Open Owner Dashboard -> Manage eBooks -> Edit this book`,
+            `and paste your real Google Drive or direct PDF URL.`
+          ].join("\n");
+          const blob = new Blob([receipt], { type: "text/plain;charset=utf-8" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = `${order.orderId}-${order.bookId}.txt`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          showToast("Sample receipt downloaded! Paste your real PDF URL in Owner Dashboard.");
+        }
+      };
+    }
+
+    /* ===================================================================== *
+     * LEGAL & SUPPORT MODALS (RAZORPAY-READY)                               *
+     * ===================================================================== */
+    function openLegalModal(type) {
+      const s = state.settings;
+      const store = escapeHtml(s.storeName || "Pocket Shelf");
+      const email = escapeHtml(s.supportEmail || "support@pocketshelf.in");
+      const tgUrl = normalizeSocialUrl(s.telegramHandle || "pocketshelf_in", "https://t.me/");
+
+      const content = {
+        privacy: {
+          title: "Privacy Policy",
+          html: `
+            <p><strong>${store}</strong> respects your privacy and collects only the minimal details required to fulfill your digital eBook order (such as your name, optional email, and payment reference number).</p>
+            <p>We do not sell, rent, or trade your personal information with third parties. All UPI and online card transactions are processed securely through your UPI provider or authorized payment gateway — we never see or store your UPI PIN, card CVV, or banking passwords.</p>
+            <p>For data removal or privacy requests, email us at <strong>${email}</strong>.</p>
+          `
+        },
+        terms: {
+          title: "Terms & Conditions",
+          html: `
+            <p>By purchasing any digital eBook or playbook from <strong>${store}</strong>, you receive a personal, non-transferable license to read and apply the material for your own educational use.</p>
+            <p>Redistributing, reselling, or uploading purchased PDFs to public channels or file-sharing groups without written permission is strictly prohibited.</p>
+            <p>All practical frameworks and earning guides are educational in nature; individual results depend on your consistent effort and execution.</p>
+          `
+        },
+        refund: {
+          title: "Refund & Cancellation Policy",
+          html: `
+            <p>Because all products sold on <strong>${store}</strong> are instantly downloadable digital PDFs, orders are generally non-refundable once the download link has been unlocked.</p>
+            <p><strong>Duplicate Payments or Technical Errors:</strong> If you were charged twice for the same eBook or experienced a technical delivery issue, contact us within 48 hours with your Order ID and 12-digit UTR number. Verified duplicate charges are refunded within 5–7 business days.</p>
+          `
+        },
+        contact: {
+          title: "Contact Support",
+          html: `
+            <p>Need help accessing your PDF download or have a question about an edition? Our team responds promptly.</p>
+            <div class="rounded-2xl border border-slate-200 bg-[#F8FAF9] p-4 space-y-2">
+              <p><strong>Store:</strong> ${store}</p>
+              <p><strong>Support Email:</strong> ${email}</p>
+              <p><strong>Telegram Support:</strong> <a href="${escapeHtml(tgUrl)}" target="_blank" rel="noopener noreferrer" class="font-bold text-[#064E3B] underline">${escapeHtml(tgUrl)}</a></p>
+              <p><strong>Support Hours:</strong> Monday – Saturday, 10:00 AM to 7:00 PM IST</p>
+            </div>
+          `
+        }
+      };
+
+      const item = content[type];
+      if (!item) return;
+      document.getElementById("legal-modal-title").textContent = item.title;
+      document.getElementById("legal-modal-body").innerHTML = item.html;
+      document.getElementById("modal-legal").classList.remove("hidden");
+    }
+
+    function closeLegalModal() {
+      document.getElementById("modal-legal").classList.add("hidden");
+    }
+
+    /* ===================================================================== *
+     * OWNER ANALYTICS DASHBOARD                                             *
+     * ===================================================================== */
+    function openPinModal() {
+      if (state.ownerUnlocked) {
+        openOwnerDashboard();
+        return;
+      }
+      const input = document.getElementById("owner-pin-input");
+      input.value = "";
+      document.getElementById("pin-error-msg").classList.add("hidden");
+      document.getElementById("modal-pin").classList.remove("hidden");
+      setTimeout(() => input.focus(), 50);
+    }
+
+    function closePinModal() {
+      document.getElementById("modal-pin").classList.add("hidden");
+    }
+
+    function openOwnerDashboard() {
+      switchView("owner");
+      switchOwnerTab(state.activeOwnerTab || "analytics");
+      renderOwnerAnalytics();
+      renderOrdersTable();
+      renderOwnerEbooksList();
+      populateOwnerSettingsForm();
+      renderRedirectUrlsList();
+    }
+
+    function switchOwnerTab(tabName) {
+      state.activeOwnerTab = tabName;
+      ["analytics", "orders", "ebooks", "settings"].forEach((p) => {
+        const panel = document.getElementById(`owner-panel-${p}`);
+        if (panel) panel.classList.toggle("hidden", p !== tabName);
+      });
+
+      document.querySelectorAll(".owner-tab-btn").forEach((btn) => {
+        const active = btn.getAttribute("data-owner-tab") === tabName;
+        btn.className = active
+          ? "owner-tab-btn rounded-xl bg-[#064E3B] px-4 py-2.5 text-xs font-bold text-[#F5DF96] transition-all sm:text-sm"
+          : "owner-tab-btn rounded-xl px-4 py-2.5 text-xs font-bold text-slate-600 transition-all hover:bg-slate-100 sm:text-sm";
+      });
+
+      if (tabName === "analytics") renderOwnerAnalytics();
+      if (tabName === "orders") renderOrdersTable();
+      if (tabName === "ebooks") renderOwnerEbooksList();
+      if (tabName === "settings") {
+        populateOwnerSettingsForm();
+        renderRedirectUrlsList();
+      }
+    }
+
+    function renderOwnerAnalytics() {
+      const todayKey = getLocalDateKey();
+      const monthKey = getLocalMonthKey();
+
+      const todayVisits = state.visitsByDate[todayKey] || 0;
+      let monthVisits = 0;
+      let totalVisits = 0;
+      Object.entries(state.visitsByDate).forEach(([dk, cnt]) => {
+        const v = Number(cnt) || 0;
+        totalVisits += v;
+        if (dk.startsWith(monthKey)) monthVisits += v;
+      });
+
+      let todayOrders = 0, todayRev = 0, monthOrders = 0, monthRev = 0, allTimeRev = 0;
+      state.orders.forEach((o) => {
+        const amt = Number(o.amount) || 0;
+        const dk = o.dateKey || getLocalDateKey(new Date(o.timestamp));
+        const mk = o.monthKey || dk.slice(0, 7);
+        allTimeRev += amt;
+        if (dk === todayKey) { todayOrders += 1; todayRev += amt; }
+        if (mk === monthKey) { monthOrders += 1; monthRev += amt; }
+      });
+
+      const convRate = totalVisits > 0 ? ((state.orders.length / totalVisits) * 100).toFixed(1) : "0.0";
+
+      document.getElementById("kpi-today-visitors").textContent = todayVisits.toLocaleString("en-IN");
+      document.getElementById("kpi-total-visitors").textContent = totalVisits.toLocaleString("en-IN");
+      document.getElementById("kpi-month-visitors-sub").textContent = `${monthVisits.toLocaleString("en-IN")} visits this month`;
+      document.getElementById("kpi-today-revenue").textContent = formatINR(todayRev);
+      document.getElementById("kpi-today-orders-sub").textContent = `${todayOrders} ${todayOrders === 1 ? "order" : "orders"} today`;
+      document.getElementById("kpi-month-revenue").textContent = formatINR(monthRev);
+      document.getElementById("kpi-month-orders-sub").textContent = `${monthOrders} ${monthOrders === 1 ? "order" : "orders"} this month`;
+      document.getElementById("kpi-alltime-revenue").textContent = formatINR(allTimeRev);
+      document.getElementById("kpi-alltime-orders-sub").textContent = `${state.orders.length} total orders completed`;
+      document.getElementById("kpi-conversion-rate").textContent = `${convRate}%`;
+
+      renderTopBooks();
+      renderAnalyticsChart();
+    }
+
+    function renderTopBooks() {
+      const container = document.getElementById("top-books-list");
+      if (!container) return;
+
+      const stats = {};
+      state.ebooks.forEach((b) => {
+        stats[b.id] = { title: b.title, badge: b.editionBadge || b.language, units: 0, revenue: 0 };
+      });
+      state.orders.forEach((o) => {
+        if (!stats[o.bookId]) {
+          stats[o.bookId] = { title: o.bookTitle || "eBook", badge: o.editionBadge || "PDF", units: 0, revenue: 0 };
+        }
+        stats[o.bookId].units += 1;
+        stats[o.bookId].revenue += Number(o.amount) || 0;
+      });
+
+      const ranked = Object.values(stats).sort((a, b) => b.revenue - a.revenue || b.units - a.units);
+      const maxRev = Math.max(1, ...ranked.map((r) => r.revenue));
+
+      container.innerHTML = ranked
+        .map((item) => {
+          const pct = item.revenue > 0 ? Math.max(8, Math.round((item.revenue / maxRev) * 100)) : 0;
+          return `
+            <div class="rounded-2xl border border-slate-100 bg-[#F8FAF9] p-3.5">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <span class="inline-block rounded-md bg-[#064E3B] px-2 py-0.5 text-[10px] font-bold text-[#F5DF96]">${escapeHtml(item.badge)}</span>
+                  <p class="mt-1 truncate text-xs font-bold text-[#0F172A]">${escapeHtml(item.title)}</p>
+                </div>
+                <div class="shrink-0 text-right">
+                  <p class="text-sm font-extrabold text-[#064E3B]">${formatINR(item.revenue)}</p>
+                  <p class="text-[11px] text-slate-500">${item.units} sold</p>
+                </div>
+              </div>
+              <div class="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-slate-200">
+                <div class="h-full rounded-full bg-gradient-to-r from-[#064E3B] to-[#D4AF37]" style="width: ${pct}%"></div>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function renderAnalyticsChart() {
+      const canvas = document.getElementById("analytics-chart");
+      if (!canvas || typeof Chart === "undefined") return;
+
+      const labels = [];
+      const revenueSeries = [];
+      const visitorSeries = [];
+      const now = new Date();
+
+      if (state.chartMode === "daily") {
+        document.getElementById("chart-subtitle").textContent = "Last 7 days daily sales revenue (₹) and store visits";
+        for (let i = 6; i >= 0; i--) {
+          const dt = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
+          const key = getLocalDateKey(dt);
+          labels.push(formatShortDate(key));
+          const dayRev = state.orders.reduce((s, o) => {
+            const ok = o.dateKey || getLocalDateKey(new Date(o.timestamp));
+            return ok === key ? s + (Number(o.amount) || 0) : s;
+          }, 0);
+          revenueSeries.push(dayRev);
+          visitorSeries.push(state.visitsByDate[key] || 0);
+        }
+      } else {
+        document.getElementById("chart-subtitle").textContent = "Last 6 months monthly sales revenue (₹) and store visits";
+        for (let i = 5; i >= 0; i--) {
+          const dt = new Date(now.getFullYear(), now.getMonth() - i, 1);
+          const mk = getLocalMonthKey(dt);
+          labels.push(formatShortMonth(mk));
+          const mRev = state.orders.reduce((s, o) => {
+            const ok = o.monthKey || (o.dateKey ? o.dateKey.slice(0, 7) : getLocalMonthKey(new Date(o.timestamp)));
+            return ok === mk ? s + (Number(o.amount) || 0) : s;
+          }, 0);
+          revenueSeries.push(mRev);
+          let mVisits = 0;
+          Object.entries(state.visitsByDate).forEach(([dk, c]) => {
+            if (dk.startsWith(mk)) mVisits += Number(c) || 0;
+          });
+          visitorSeries.push(mVisits);
+        }
+      }
+
+      if (analyticsChartInstance) analyticsChartInstance.destroy();
+
+      try {
+        analyticsChartInstance = new Chart(canvas.getContext("2d"), {
+          type: "bar",
+          data: {
+            labels,
+            datasets: [
+              {
+                label: "Sales Revenue (₹)",
+                data: revenueSeries,
+                backgroundColor: "rgba(6, 78, 59, 0.88)",
+                hoverBackgroundColor: "#043528",
+                borderRadius: 8,
+                yAxisID: "y",
+                order: 2
+              },
+              {
+                label: "Visitors",
+                data: visitorSeries,
+                type: "line",
+                borderColor: "#D4AF37",
+                backgroundColor: "rgba(212, 175, 55, 0.2)",
+                borderWidth: 3,
+                pointBackgroundColor: "#E5C158",
+                pointBorderColor: "#064E3B",
+                pointRadius: 4,
+                tension: 0.35,
+                yAxisID: "y1",
+                order: 1
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: "index", intersect: false },
+            plugins: {
+              legend: {
+                position: "top",
+                labels: { usePointStyle: true, font: { family: "Inter", size: 11, weight: "600" } }
+              }
+            },
+            scales: {
+              y: {
+                beginAtZero: true,
+                position: "left",
+                grid: { color: "rgba(15, 23, 42, 0.06)" },
+                ticks: { callback: (v) => "₹" + v, font: { size: 11 } }
+              },
+              y1: {
+                beginAtZero: true,
+                position: "right",
+                grid: { drawOnChartArea: false },
+                ticks: { precision: 0, font: { size: 11 } }
+              },
+              x: { grid: { display: false }, ticks: { font: { size: 11 } } }
+            }
+          }
+        });
+      } catch (err) {
+        console.warn("Chart render skipped:", err);
+      }
+    }
+
+    function getFilteredOrders() {
+      const todayKey = getLocalDateKey();
+      const monthKey = getLocalMonthKey();
+      const q = state.orderSearchQuery.trim().toLowerCase();
+
+      return state.orders.filter((o) => {
+        const dk = o.dateKey || getLocalDateKey(new Date(o.timestamp));
+        const mk = o.monthKey || dk.slice(0, 7);
+        if (state.orderPeriodFilter === "today" && dk !== todayKey) return false;
+        if (state.orderPeriodFilter === "month" && mk !== monthKey) return false;
+        if (q) {
+          const hay = [o.orderId, o.buyerName, o.buyerEmail, o.bookTitle, o.language, o.editionBadge, o.utr]
+            .join(" ")
+            .toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderOrdersTable() {
+      const tbody = document.getElementById("orders-table-body");
+      if (!tbody) return;
+      const rows = getFilteredOrders();
+
+      if (rows.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="7" class="px-4 py-10 text-center text-xs font-medium text-slate-500">
+              No orders recorded yet for this filter. Completed orders appear here instantly.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = rows
+        .map(
+          (o) => `
+            <tr class="hover:bg-slate-50">
+              <td class="px-4 py-3 text-slate-600 whitespace-nowrap">${escapeHtml(formatDateTime(o.timestamp))}</td>
+              <td class="px-4 py-3 font-mono font-bold text-[#064E3B] whitespace-nowrap">${escapeHtml(o.orderId)}</td>
+              <td class="px-4 py-3">
+                <p class="font-bold text-[#0F172A]">${escapeHtml(o.buyerName || "Reader")}</p>
+                ${o.buyerEmail ? `<p class="text-[11px] text-slate-500">${escapeHtml(o.buyerEmail)}</p>` : ""}
+              </td>
+              <td class="px-4 py-3">
+                <p class="font-semibold text-slate-800">${escapeHtml(o.bookTitle)}</p>
+                <span class="mt-0.5 inline-block rounded bg-emerald-50 px-1.5 py-0.5 text-[10px] font-bold text-[#064E3B]">${escapeHtml(o.editionBadge || o.language)}</span>
+              </td>
+              <td class="px-4 py-3 font-extrabold text-emerald-700 whitespace-nowrap">${formatINR(o.amount)}</td>
+              <td class="px-4 py-3 font-mono font-bold text-slate-700 whitespace-nowrap">${escapeHtml(o.utr)}</td>
+              <td class="px-4 py-3 whitespace-nowrap">
+                <span class="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-1 text-[10px] font-extrabold text-[#064E3B]">
+                  <span class="h-1.5 w-1.5 rounded-full bg-emerald-600"></span>
+                  ${escapeHtml(o.status || "Unlocked")}
+                </span>
+              </td>
+            </tr>
+          `
+        )
+        .join("");
+    }
+
+    function exportOrdersCsv() {
+      const rows = getFilteredOrders();
+      if (rows.length === 0) {
+        showToast("No orders available to export for this filter.", "error");
+        return;
+      }
+      const headers = ["Date/Time", "Order ID", "Buyer Name", "Email", "eBook Title", "Language/Edition", "Amount (INR)", "UTR/Ref", "Status"];
+      const lines = [headers.join(",")];
+      rows.forEach((o) => {
+        const vals = [
+          formatDateTime(o.timestamp),
+          o.orderId,
+          o.buyerName,
+          o.buyerEmail || "",
+          o.bookTitle,
+          o.editionBadge || o.language,
+          o.amount,
+          `="${o.utr}"`,
+          o.status || "Unlocked"
+        ].map((v) => `"${String(v ?? "").replace(/"/g, '""')}"`);
+        lines.push(vals.join(","));
+      });
+
+      const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `pocket-shelf-orders-${getLocalDateKey()}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast(`Exported ${rows.length} orders to CSV.`);
+    }
+
+    /* --- MANAGE EBOOKS CRUD --- */
+    function renderOwnerEbooksList() {
+      const container = document.getElementById("owner-ebooks-list");
+      if (!container) return;
+
+      if (state.ebooks.length === 0) {
+        container.innerHTML = `<p class="text-xs text-slate-500">No eBooks added yet. Create your first guide on the right.</p>`;
+        return;
+      }
+
+      container.innerHTML = state.ebooks
+        .map((book) => {
+          const placeholder = isPlaceholderDownloadUrl(book.downloadUrl);
+          return `
+            <div class="rounded-2xl border border-slate-200 bg-[#F8FAF9] p-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5">
+                  <span class="rounded-md bg-[#064E3B] px-2 py-0.5 text-[10px] font-bold text-[#F5DF96]">${escapeHtml(book.editionBadge || book.language)}</span>
+                  <span class="rounded-md bg-white px-2 py-0.5 text-[10px] font-bold text-slate-600 border border-slate-200">${escapeHtml(book.category)}</span>
+                </div>
+                <span class="rounded-md px-2 py-0.5 text-[10px] font-bold ${placeholder ? "bg-amber-100 text-amber-800" : "bg-emerald-100 text-[#064E3B]"}">
+                  ${placeholder ? "Placeholder PDF" : "PDF Ready"}
+                </span>
+              </div>
+              <h3 class="mt-2 text-sm font-extrabold text-[#0F172A]">${escapeHtml(book.title)}</h3>
+              <p class="mt-1 text-xs font-bold text-[#064E3B]">
+                ${formatINR(book.price)} <span class="font-normal text-slate-400 line-through">${formatINR(book.mrp)}</span>
+                ${book.razorpayLink ? ` • <span class="text-indigo-700">Razorpay Active</span>` : ` • Direct UPI`}
+              </p>
+              <div class="mt-3 flex items-center gap-2">
+                <button type="button" data-crud-action="edit" data-book-id="${escapeHtml(book.id)}" class="rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-[#064E3B] hover:bg-emerald-50">Edit</button>
+                <button type="button" data-crud-action="delete" data-book-id="${escapeHtml(book.id)}" class="rounded-xl border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-bold text-rose-700 hover:bg-rose-100">Delete</button>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function resetEbookCrudForm() {
+      document.getElementById("ebook-crud-form").reset();
+      document.getElementById("crud-id").value = "";
+      document.getElementById("ebook-crud-heading").textContent = "Add New eBook";
+      document.getElementById("ebook-crud-submit").textContent = "Save eBook to Store";
+      document.getElementById("ebook-crud-cancel").classList.add("hidden");
+    }
+
+    function loadBookIntoCrudForm(bookId) {
+      const book = state.ebooks.find((b) => b.id === bookId);
+      if (!book) return;
+      document.getElementById("crud-id").value = book.id;
+      document.getElementById("crud-title").value = book.title || "";
+      document.getElementById("crud-category").value = book.category || "Online Earning";
+      document.getElementById("crud-language").value = book.language || "English";
+      document.getElementById("crud-badge").value = book.editionBadge || "";
+      document.getElementById("crud-pages").value = book.pages || "";
+      document.getElementById("crud-price").value = book.price || 99;
+      document.getElementById("crud-mrp").value = book.mrp || 299;
+      document.getElementById("crud-theme").value = book.coverTheme || "emerald";
+      document.getElementById("crud-cover-url").value = book.coverImageUrl || "";
+      document.getElementById("crud-download-url").value = book.downloadUrl || "";
+      document.getElementById("crud-razorpay-url").value = book.razorpayLink || "";
+      document.getElementById("crud-subtitle").value = book.subtitle || "";
+      document.getElementById("crud-highlights").value = Array.isArray(book.highlights) ? book.highlights.join("\n") : "";
+
+      document.getElementById("ebook-crud-heading").textContent = "Edit eBook";
+      document.getElementById("ebook-crud-submit").textContent = "Update eBook";
+      document.getElementById("ebook-crud-cancel").classList.remove("hidden");
+      document.getElementById("ebook-crud-form").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    async function saveEbookCrudForm(e) {
+      e.preventDefault();
+      const existingId = document.getElementById("crud-id").value.trim();
+      const title = document.getElementById("crud-title").value.trim();
+      const category = document.getElementById("crud-category").value;
+      const language = document.getElementById("crud-language").value;
+      const editionBadge = document.getElementById("crud-badge").value.trim() || `${language} Edition`;
+      const pages = document.getElementById("crud-pages").value.trim() || "35+ Pages PDF";
+      const price = Math.max(1, Number(document.getElementById("crud-price").value) || 99);
+      const mrp = Math.max(price, Number(document.getElementById("crud-mrp").value) || price);
+      const coverTheme = document.getElementById("crud-theme").value;
+      const coverImageUrl = document.getElementById("crud-cover-url").value.trim();
+      const downloadUrl = document.getElementById("crud-download-url").value.trim();
+      const razorpayLink = document.getElementById("crud-razorpay-url").value.trim();
+      const subtitle = document.getElementById("crud-subtitle").value.trim();
+      const highlights = document
+        .getElementById("crud-highlights")
+        .value.split("\n")
+        .map((line) => line.trim())
+        .filter(Boolean);
+
+      if (!title || !downloadUrl || !subtitle) {
+        showToast("Title, Short Description, and Direct PDF Link are required.", "error");
+        return;
+      }
+
+      const existing = existingId ? state.ebooks.find((b) => b.id === existingId) : null;
+      const id = existingId || `playbook-${Date.now()}`;
+      const payload = {
+        id,
+        title,
+        subtitle,
+        editionBadge,
+        category,
+        language,
+        price,
+        mrp,
+        pages,
+        coverTheme,
+        coverImageUrl,
+        downloadUrl,
+        razorpayLink,
+        highlights: highlights.length ? highlights : ["Practical Actionable Guide", "Mobile & Print Friendly PDF"],
+        createdAt: existing ? existing.createdAt || Date.now() : Date.now()
+      };
+
+      try {
+        if (db && currentUser) {
+          await setDoc(doc(db, "artifacts", appId, "public", "data", "ebooks", id), payload);
+        } else {
+          const idx = state.ebooks.findIndex((b) => b.id === id);
+          if (idx >= 0) state.ebooks[idx] = payload;
+          else state.ebooks.push(payload);
+          renderFilters();
+          renderCatalog();
+          renderOwnerEbooksList();
+          renderRedirectUrlsList();
+        }
+        resetEbookCrudForm();
+        showToast(existingId ? "eBook updated!" : "New eBook added to Pocket Shelf!");
+      } catch (err) {
+        console.error("Save eBook error:", err);
+        showToast("Could not save eBook. Please try again.", "error");
+      }
+    }
+
+    async function deleteEbookById(bookId) {
+      try {
+        if (db && currentUser) {
+          await deleteDoc(doc(db, "artifacts", appId, "public", "data", "ebooks", bookId));
+        } else {
+          state.ebooks = state.ebooks.filter((b) => b.id !== bookId);
+          renderFilters();
+          renderCatalog();
+          renderOwnerEbooksList();
+          renderRedirectUrlsList();
+        }
+        resetEbookCrudForm();
+        showToast("eBook deleted from catalog.");
+      } catch (err) {
+        console.error("Delete eBook error:", err);
+        showToast("Could not delete eBook.", "error");
+      }
+    }
+
+    /* --- SETTINGS & READY-TO-HOST HTML EXPORT --- */
+    function populateOwnerSettingsForm() {
+      const s = state.settings;
+      document.getElementById("set-store-name").value = s.storeName || "Pocket Shelf";
+      document.getElementById("set-merchant-name").value = s.merchantName || "Pocket Shelf";
+      document.getElementById("set-tagline").value = s.tagline || "";
+      document.getElementById("set-subtagline").value = s.subTagline || "";
+      document.getElementById("set-upi-id").value = s.upiId || "";
+      document.getElementById("set-instagram").value = s.instagramHandle || "";
+      document.getElementById("set-telegram").value = s.telegramHandle || "";
+      document.getElementById("set-email").value = s.supportEmail || "";
+      document.getElementById("set-pin").value = s.ownerPin || "1234";
+    }
+
+    function renderRedirectUrlsList() {
+      const container = document.getElementById("redirect-urls-list");
+      if (!container) return;
+      const baseUrl = window.location.href.split("?")[0].split("#")[0];
+
+      container.innerHTML = state.ebooks
+        .map((book) => {
+          const url = `${baseUrl}?thankyou=1&bookId=${encodeURIComponent(book.id)}`;
+          return `
+            <div class="rounded-2xl border border-slate-200 bg-[#F8FAF9] p-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="truncate text-xs font-bold text-[#0F172A]">${escapeHtml(book.title)} (${escapeHtml(book.language)})</span>
+                <button type="button" data-copy-redirect="${escapeHtml(url)}" class="shrink-0 rounded-lg bg-[#064E3B] px-2.5 py-1 text-[10px] font-bold text-[#F5DF96] hover:bg-[#043528]">Copy</button>
+              </div>
+              <p class="mt-1 break-all font-mono text-[10px] text-slate-500">${escapeHtml(url)}</p>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    async function saveOwnerSettingsForm(e) {
+      e.preventDefault();
+      const pinVal = document.getElementById("set-pin").value.replace(/\D/g, "").trim();
+      if (!/^\d{4}$/.test(pinVal)) {
+        showToast("Owner PIN must be exactly 4 numeric digits.", "error");
+        return;
+      }
+
+      const updated = {
+        storeName: document.getElementById("set-store-name").value.trim() || "Pocket Shelf",
+        merchantName: document.getElementById("set-merchant-name").value.trim() || "Pocket Shelf",
+        tagline: document.getElementById("set-tagline").value.trim() || "Pocket-Sized Playbooks for Big Results",
+        subTagline: document.getElementById("set-subtagline").value.trim() || "Practical, zero-fluff digital guides for students, creators, and modern learners.",
+        upiId: document.getElementById("set-upi-id").value.trim() || "pocketshelf@okaxis",
+        instagramHandle: document.getElementById("set-instagram").value.trim() || "pocketshelf.in",
+        telegramHandle: document.getElementById("set-telegram").value.trim() || "pocketshelf_in",
+        supportEmail: document.getElementById("set-email").value.trim() || "support@pocketshelf.in",
+        ownerPin: pinVal
+      };
+
+      try {
+        if (db && currentUser) {
+          await setDoc(doc(db, "artifacts", appId, "public", "data", "settings", "main"), updated);
+        }
+        state.settings = updated;
+        renderBranding();
+        showToast("Store & UPI settings saved!");
+      } catch (err) {
+        console.error("Settings save error:", err);
+        showToast("Could not save settings.", "error");
+      }
+    }
+
+    /**
+     * Generates a clean, self-contained index.html file with latest Settings & eBooks baked in
+     * Ready to upload directly to Netlify!
+     */
+    function exportReadyToHostHtml() {
+      try {
+        const clone = document.documentElement.cloneNode(true);
+
+        // Bake current settings & eBooks into the JSON seed tag
+        const seedScript = clone.querySelector("#pocket-shelf-seed-data");
+        if (seedScript) {
+          const safeJson = JSON.stringify({ settings: state.settings, ebooks: state.ebooks }, null, 2)
+            .replace(/<\/script>/gi, "<\\/script>");
+          seedScript.textContent = `\n${safeJson}\n  `;
+        }
+
+        // Reset view visibility so exported site opens cleanly on the Storefront
+        const showIds = ["view-storefront"];
+        const hideIds = [
+          "view-checkout",
+          "view-thankyou",
+          "view-owner",
+          "modal-legal",
+          "modal-pin",
+          "modal-confirm",
+          "checkout-upi-notice",
+          "thankyou-placeholder-notice"
+        ];
+        showIds.forEach((id) => {
+          const el = clone.querySelector(`#${id}`);
+          if (el) el.classList.remove("hidden");
+        });
+        hideIds.forEach((id) => {
+          const el = clone.querySelector(`#${id}`);
+          if (el) el.classList.add("hidden");
+        });
+
+        const desktopNav = clone.querySelector("#desktop-nav");
+        if (desktopNav) {
+          desktopNav.classList.remove("hidden");
+          desktopNav.classList.add("md:flex");
+        }
+
+        // Clear transient runtime DOM nodes
+        const clearIds = ["toast-container", "checkout-qr-box"];
+        clearIds.forEach((id) => {
+          const el = clone.querySelector(`#${id}`);
+          if (el) el.innerHTML = "";
+        });
+
+        // Reset Chart.js canvas attributes for fresh initialization on deployed site
+        const chartCanvas = clone.querySelector("#analytics-chart");
+        if (chartCanvas) {
+          chartCanvas.removeAttribute("width");
+          chartCanvas.removeAttribute("height");
+          chartCanvas.removeAttribute("style");
+        }
+
+        const htmlString = "<!DOCTYPE html>\n" + clone.outerHTML;
+        const blob = new Blob([htmlString], { type: "text/html;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "index.html";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1200);
+        showToast("Downloaded index.html with your latest settings & eBooks!");
+      } catch (err) {
+        console.error("HTML export failed:", err);
+        showToast("Could not export website file. Please try again.", "error");
+      }
+    }
+
+    /* ===================================================================== *
+     * EVENT BINDINGS                                                        *
+     * ===================================================================== */
+    function bindEvents() {
+      document.getElementById("nav-brand-btn").addEventListener("click", () => switchView("storefront"));
+
+      // Category & Language Filters
+      document.getElementById("category-filter-bar").addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-filter-cat]");
+        if (!btn) return;
+        state.categoryFilter = btn.getAttribute("data-filter-cat");
+        renderFilters();
+        renderCatalog();
+      });
+
+      document.getElementById("language-filter-bar").addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-filter-lang]");
+        if (!btn) return;
+        state.languageFilter = btn.getAttribute("data-filter-lang");
+        renderFilters();
+        renderCatalog();
+      });
+
+      // Catalog Grid Buy Button & Empty-State Reset
+      document.getElementById("catalog-grid").addEventListener("click", (e) => {
+        const resetBtn = e.target.closest("#reset-catalog-filters-btn");
+        if (resetBtn) {
+          state.categoryFilter = "All";
+          state.languageFilter = "All Languages";
+          renderFilters();
+          renderCatalog();
+          return;
+        }
+        const buyBtn = e.target.closest("button[data-buy-book-id]");
+        if (buyBtn) openCheckoutView(buyBtn.getAttribute("data-buy-book-id"));
+      });
+
+      // FAQ Accordion
+      document.getElementById("faq-list").addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-faq-btn]");
+        if (!btn) return;
+        const idx = btn.getAttribute("data-faq-btn");
+        const body = document.querySelector(`[data-faq-body="${idx}"]`);
+        const icon = document.querySelector(`[data-faq-icon="${idx}"]`);
+        if (!body) return;
+        const opening = body.classList.contains("hidden");
+        body.classList.toggle("hidden", !opening);
+        btn.setAttribute("aria-expanded", String(opening));
+        if (icon) icon.classList.toggle("rotate-180", opening);
+      });
+
+      // Checkout Controls
+      document.getElementById("checkout-back-btn").addEventListener("click", () => switchView("storefront"));
+      document.getElementById("switch-to-direct-upi-btn").addEventListener("click", () => {
+        state.forceDirectUpiOnCheckout = true;
+        if (state.selectedBook) populateCheckoutView(state.selectedBook);
+      });
+
+      document.getElementById("checkout-copy-upi-btn").addEventListener("click", (e) => {
+        const upi = state.settings.upiId || "pocketshelf@okaxis";
+        copyToClipboard(upi);
+        const btn = e.currentTarget;
+        const prev = btn.textContent;
+        btn.textContent = "Copied!";
+        showToast(`UPI ID copied: ${upi}`);
+        setTimeout(() => (btn.textContent = prev), 1800);
+      });
+
+      document.getElementById("checkout-utr").addEventListener("input", (e) => {
+        const cleaned = e.target.value.replace(/\D/g, "").slice(0, 12);
+        e.target.value = cleaned;
+        document.getElementById("utr-digit-counter").textContent = `${cleaned.length} / 12 digits`;
+        if (cleaned.length === 12) document.getElementById("err-checkout-utr").classList.add("hidden");
+      });
+
+      document.getElementById("checkout-name").addEventListener("input", () =>
+        document.getElementById("err-checkout-name").classList.add("hidden")
+      );
+      document.getElementById("checkout-email").addEventListener("input", () =>
+        document.getElementById("err-checkout-email").classList.add("hidden")
+      );
+      document.getElementById("checkout-confirm-form").addEventListener("submit", handleConfirmPaymentAndUnlock);
+
+      // Thank You Back to Store
+      document.getElementById("thankyou-back-store-btn").addEventListener("click", () => {
+        try {
+          if (window.location.search) window.history.replaceState({}, document.title, window.location.pathname);
+        } catch (err) {}
+        switchView("storefront");
+      });
+
+      // Legal Modals
+      document.querySelectorAll("button[data-legal-modal]").forEach((btn) => {
+        btn.addEventListener("click", () => openLegalModal(btn.getAttribute("data-legal-modal")));
+      });
+      document.getElementById("legal-close-btn").addEventListener("click", closeLegalModal);
+      document.getElementById("legal-ok-btn").addEventListener("click", closeLegalModal);
+      document.getElementById("modal-legal").addEventListener("click", (e) => {
+        if (e.target.id === "modal-legal") closeLegalModal();
+      });
+
+      // Owner Dashboard PIN & Tabs
+      document.getElementById("footer-owner-btn").addEventListener("click", openPinModal);
+      document.getElementById("pin-cancel-btn").addEventListener("click", closePinModal);
+      document.getElementById("modal-pin").addEventListener("click", (e) => {
+        if (e.target.id === "modal-pin") closePinModal();
+      });
+
+      document.getElementById("pin-login-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const entered = document.getElementById("owner-pin-input").value.trim();
+        const expected = String(state.settings.ownerPin || "1234").trim();
+        if (entered === expected) {
+          state.ownerUnlocked = true;
+          closePinModal();
+          openOwnerDashboard();
+          showToast("Welcome to your Pocket Shelf Dashboard.");
+        } else {
+          document.getElementById("pin-error-msg").classList.remove("hidden");
+        }
+      });
+
+      document.getElementById("owner-exit-btn").addEventListener("click", () => switchView("storefront"));
+      document.getElementById("owner-lock-btn").addEventListener("click", () => {
+        state.ownerUnlocked = false;
+        switchView("storefront");
+        showToast("Owner Dashboard locked.");
+      });
+
+      document.querySelectorAll(".owner-tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => switchOwnerTab(btn.getAttribute("data-owner-tab")));
+      });
+
+      // Chart Mode Toggle
+      document.getElementById("chart-mode-daily").addEventListener("click", () => {
+        state.chartMode = "daily";
+        document.getElementById("chart-mode-daily").className = "rounded-lg bg-[#064E3B] px-3 py-1.5 text-xs font-bold text-[#F5DF96] transition-colors";
+        document.getElementById("chart-mode-monthly").className = "rounded-lg px-3 py-1.5 text-xs font-bold text-slate-600 transition-colors hover:text-[#0F172A]";
+        renderAnalyticsChart();
+      });
+
+      document.getElementById("chart-mode-monthly").addEventListener("click", () => {
+        state.chartMode = "monthly";
+        document.getElementById("chart-mode-monthly").className = "rounded-lg bg-[#064E3B] px-3 py-1.5 text-xs font-bold text-[#F5DF96] transition-colors";
+        document.getElementById("chart-mode-daily").className = "rounded-lg px-3 py-1.5 text-xs font-bold text-slate-600 transition-colors hover:text-[#0F172A]";
+        renderAnalyticsChart();
+      });
+
+      // Orders Search, Filter & CSV Export
+      document.getElementById("orders-search-input").addEventListener("input", (e) => {
+        state.orderSearchQuery = e.target.value;
+        renderOrdersTable();
+      });
+
+      document.querySelectorAll(".order-period-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.orderPeriodFilter = btn.getAttribute("data-order-period");
+          document.querySelectorAll(".order-period-btn").forEach((b) => {
+            const active = b === btn;
+            b.className = active
+              ? "order-period-btn rounded-lg bg-[#064E3B] px-3 py-1.5 text-xs font-bold text-[#F5DF96]"
+              : "order-period-btn rounded-lg px-3 py-1.5 text-xs font-bold text-slate-600 hover:text-[#0F172A]";
+          });
+          renderOrdersTable();
+        });
+      });
+
+      document.getElementById("export-csv-btn").addEventListener("click", exportOrdersCsv);
+
+      // Manage eBooks CRUD
+      document.getElementById("owner-ebooks-list").addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-crud-action]");
+        if (!btn) return;
+        const action = btn.getAttribute("data-crud-action");
+        const bookId = btn.getAttribute("data-book-id");
+        if (action === "edit") loadBookIntoCrudForm(bookId);
+        if (action === "delete") {
+          const target = state.ebooks.find((b) => b.id === bookId);
+          openConfirmDialog(
+            "Delete eBook?",
+            `Remove "${target ? target.title : "this eBook"}" permanently from Pocket Shelf?`,
+            "Delete eBook",
+            () => deleteEbookById(bookId)
+          );
+        }
+      });
+
+      document.getElementById("ebook-crud-cancel").addEventListener("click", resetEbookCrudForm);
+      document.getElementById("ebook-crud-form").addEventListener("submit", saveEbookCrudForm);
+
+      // Store Settings & HTML Export
+      document.getElementById("owner-settings-form").addEventListener("submit", saveOwnerSettingsForm);
+      document.getElementById("download-hosted-html-btn").addEventListener("click", exportReadyToHostHtml);
+
+      document.getElementById("redirect-urls-list").addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-copy-redirect]");
+        if (!btn) return;
+        copyToClipboard(btn.getAttribute("data-copy-redirect"));
+        showToast("Thank You redirect URL copied!");
+      });
+
+      // Custom Confirm Modal
+      document.getElementById("confirm-cancel-btn").addEventListener("click", closeConfirmDialog);
+      document.getElementById("confirm-ok-btn").addEventListener("click", () => {
+        if (typeof pendingConfirmAction === "function") pendingConfirmAction();
+        closeConfirmDialog();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          closeConfirmDialog();
+          closeLegalModal();
+          closePinModal();
+        }
+      });
+    }
+
+    /* ===================================================================== *
+     * BOOTSTRAP                                                             *
+     * ===================================================================== */
+    function boot() {
+      renderBranding();
+      renderFilters();
+      renderCatalog();
+      renderFaq();
+      bindEvents();
+      initCloudSync();
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", boot);
+    } else {
+      boot();
+    }
+  </script>
+</body>
+</html>
