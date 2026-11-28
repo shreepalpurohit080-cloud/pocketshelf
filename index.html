@@ -45,7 +45,7 @@
   <!-- Chart.js for interactive Owner Analytics Dashboard charts -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
 
-  <!-- Baked-in Seed Data -->
+  <!-- Baked-in Fallback Seed Data (No password stored here; synced live from Google Sheet CMS) -->
   <script id="pocket-shelf-seed-data" type="application/json">
 {
   "settings": {
@@ -57,7 +57,6 @@
     "instagramHandle": "https://www.instagram.com/pocketshelf.in?knvt=aWgyOXJveDBrZ2gw",
     "telegramHandle": "https://t.me/pocketshelf",
     "supportEmail": "shreepalpurohit080@gmail.com",
-    "ownerPin": "2008",
     "liveTrackerUrl": "https://script.google.com/macros/s/AKfycbwrONJ7rZZc2j92pKUhXZQUNLPVYsJdT5E4-WZ9_aMoq9-XOKnWjEwmy8PKdqsyPi9i/exec"
   },
   "ebooks": [
@@ -490,7 +489,7 @@
         <div id="thankyou-placeholder-notice" class="hidden mt-4 rounded-2xl border border-amber-300 bg-amber-50 p-4 text-xs leading-relaxed text-amber-950">
           <p class="font-bold text-amber-900">Owner Setup Reminder — Placeholder Download Link Active:</p>
           <p class="mt-1">
-            This eBook currently uses a demo placeholder link. Clicking the button above downloads a sample receipt file. To deliver your actual PDF automatically, open <strong>Owner Dashboard → Manage eBooks → Edit</strong> and paste your real Google Drive or direct PDF link.
+            This eBook currently uses a demo placeholder link. Open <strong>Owner Dashboard → Manage eBooks → Edit</strong> and paste your real Google Drive PDF link — it updates live immediately.
           </p>
         </div>
 
@@ -540,16 +539,20 @@
     </div>
   </main>
 
-  <!-- VIEW 4: PIN-PROTECTED OWNER ANALYTICS DASHBOARD -->
+  <!-- VIEW 4: PASSWORD-PROTECTED OWNER LIVE CMS & ANALYTICS DASHBOARD -->
   <main id="view-owner" class="hidden view-animate flex-1 mx-auto w-full max-w-6xl px-4 py-8 sm:px-6">
     <div class="mb-6 flex flex-col justify-between gap-4 rounded-3xl bg-[#064E3B] p-5 text-white shadow-lg sm:flex-row sm:items-center sm:p-6">
       <div>
         <div class="flex flex-wrap items-center gap-2">
-          <span class="rounded-full bg-[#D4AF37] px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-[#02241B]">Owner Workspace</span>
-          <span id="owner-sync-status" class="inline-flex items-center gap-1.5 rounded-full bg-emerald-400/20 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-200"><span class="h-1.5 w-1.5 rounded-full bg-emerald-300"></span><span>Live Tracker Ready</span></span>
+          <span class="rounded-full bg-[#D4AF37] px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-[#02241B]">Live CMS Active</span>
+          <span id="owner-sync-status" class="inline-flex items-center gap-1.5 rounded-full bg-emerald-400/20 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-200"><span class="h-1.5 w-1.5 rounded-full bg-emerald-300"></span><span>Live Sheet Connected</span></span>
+          <button id="owner-device-toggle-btn" type="button" class="inline-flex items-center gap-1.5 rounded-full border border-[#D4AF37]/40 bg-[#043528] px-2.5 py-0.5 text-[11px] font-semibold text-[#F5DF96] transition-colors hover:bg-[#0A664E]">
+            <span class="h-1.5 w-1.5 rounded-full bg-[#D4AF37]"></span>
+            <span id="owner-device-toggle-text">My Visits Ignored: ON</span>
+          </button>
         </div>
-        <h1 class="mt-2 font-display text-xl font-extrabold sm:text-2xl">Pocket Shelf — Owner Analytics Dashboard</h1>
-        <p class="mt-0.5 text-xs text-emerald-100/80">Live cross-device visitors, sales &amp; orders synced directly with your Google Sheet.</p>
+        <h1 class="mt-2 font-display text-xl font-extrabold sm:text-2xl">Pocket Shelf — Owner Dashboard</h1>
+        <p class="mt-0.5 text-xs text-emerald-100/80">Add/edit eBooks or change settings right here — changes go live everywhere instantly (no GitHub needed).</p>
       </div>
       <div class="flex flex-wrap items-center gap-2.5">
         <button id="owner-refresh-btn" type="button" class="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#D4AF37] via-[#E5C158] to-[#D4AF37] px-4 py-2.5 text-xs font-extrabold text-[#02241B] shadow-sm transition-all hover:brightness-105">
@@ -694,18 +697,18 @@
       </div>
     </section>
 
-    <!-- TAB 3: MANAGE EBOOKS -->
+    <!-- TAB 3: MANAGE EBOOKS (AUTO-PUBLISHES LIVE!) -->
     <section id="owner-panel-ebooks" class="space-y-6 hidden">
       <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
         <div class="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6 lg:col-span-5">
-          <h2 class="font-display text-base font-extrabold text-[#0F172A] sm:text-lg">Store Catalog</h2>
-          <p class="mt-0.5 text-xs text-slate-500">Add unlimited multi-niche playbooks or edit existing editions.</p>
+          <h2 class="font-display text-base font-extrabold text-[#0F172A] sm:text-lg">Live Store Catalog</h2>
+          <p class="mt-0.5 text-xs text-slate-500">Any add, edit, or delete here publishes live to all visitors immediately.</p>
           <div id="owner-ebooks-list" class="mt-4 space-y-3"></div>
         </div>
 
         <div class="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6 lg:col-span-7">
           <div class="flex items-center justify-between gap-2">
-            <h2 id="ebook-crud-heading" class="font-display text-base font-extrabold text-[#0F172A] sm:text-lg">Add New eBook</h2>
+            <h2 id="ebook-crud-heading" class="font-display text-base font-extrabold text-[#0F172A] sm:text-lg">Add New eBook (Publishes Live)</h2>
             <button id="ebook-crud-cancel" type="button" class="rounded-lg border border-slate-300 px-3 py-1 text-xs font-bold text-slate-600 hover:bg-slate-50 hidden">Cancel Edit</button>
           </div>
 
@@ -792,19 +795,19 @@
             </div>
 
             <div class="sm:col-span-2">
-              <button id="ebook-crud-submit" type="submit" class="w-full rounded-xl bg-[#064E3B] px-6 py-3 text-sm font-extrabold text-[#F5DF96] shadow-sm transition-colors hover:bg-[#043528] sm:w-auto">Save eBook to Store</button>
+              <button id="ebook-crud-submit" type="submit" class="w-full rounded-xl bg-[#064E3B] px-6 py-3 text-sm font-extrabold text-[#F5DF96] shadow-sm transition-colors hover:bg-[#043528] sm:w-auto">Save &amp; Publish Live</button>
             </div>
           </form>
         </div>
       </div>
     </section>
 
-    <!-- TAB 4: STORE & UPI SETTINGS -->
+    <!-- TAB 4: STORE & UPI SETTINGS (AUTO-PUBLISHES LIVE!) -->
     <section id="owner-panel-settings" class="space-y-6 hidden">
       <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
         <div class="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6 lg:col-span-7">
           <h2 class="font-display text-lg font-extrabold text-[#0F172A]">Store &amp; UPI Settings</h2>
-          <p class="mt-0.5 text-xs text-slate-500">Update branding, UPI details, Live Tracker URL, social handles, and your 4-digit Owner PIN.</p>
+          <p class="mt-0.5 text-xs text-slate-500">Save changes here and they update live across all devices immediately — no GitHub edit required.</p>
 
           <form id="owner-settings-form" class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
@@ -833,7 +836,7 @@
             </div>
 
             <div class="sm:col-span-2">
-              <label for="set-tracker-url" class="mb-1 block text-xs font-bold text-[#064E3B]">Google Sheets Live Tracker URL (Apps Script Web App)</label>
+              <label for="set-tracker-url" class="mb-1 block text-xs font-bold text-[#064E3B]">Google Sheets Live CMS &amp; Tracker URL</label>
               <input id="set-tracker-url" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full rounded-xl border-2 border-[#064E3B]/30 bg-emerald-50/40 px-3.5 py-2.5 font-mono text-xs text-[#0F172A] focus:border-[#064E3B] focus:outline-none">
             </div>
 
@@ -853,13 +856,14 @@
             </div>
 
             <div>
-              <label for="set-pin" class="mb-1 block text-xs font-bold text-slate-700">Owner Dashboard 4-Digit PIN</label>
-              <input id="set-pin" type="text" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required placeholder="2008" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 font-mono text-sm font-bold tracking-widest text-[#0F172A] focus:border-[#064E3B] focus:outline-none">
+              <label for="set-new-password" class="mb-1 block text-xs font-bold text-slate-700">New Owner Password <span class="font-normal text-slate-400">(Optional)</span></label>
+              <input id="set-new-password" type="password" autocomplete="new-password" placeholder="Leave blank to keep current" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-[#0F172A] focus:border-[#064E3B] focus:outline-none">
+              <p class="mt-1 text-[10px] text-slate-500">Min 6 characters. Stored securely on server only.</p>
             </div>
 
             <div class="sm:col-span-2 pt-2">
-              <button type="submit" class="w-full rounded-xl bg-[#064E3B] px-6 py-3 text-sm font-extrabold text-[#F5DF96] shadow-sm transition-colors hover:bg-[#043528] sm:w-auto">
-                Save Store Settings
+              <button id="settings-save-btn" type="submit" class="w-full rounded-xl bg-[#064E3B] px-6 py-3 text-sm font-extrabold text-[#F5DF96] shadow-sm transition-colors hover:bg-[#043528] sm:w-auto">
+                Save &amp; Publish Settings Live
               </button>
             </div>
           </form>
@@ -867,14 +871,14 @@
 
         <div class="space-y-6 lg:col-span-5">
           <div class="rounded-3xl border-2 border-[#D4AF37]/60 bg-gradient-to-br from-[#064E3B] to-[#02241B] p-6 text-white shadow-lg">
-            <span class="inline-block rounded-full bg-[#D4AF37]/20 px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider text-[#F5DF96]">One-Click Export</span>
-            <h2 class="mt-3 font-display text-lg font-extrabold text-white">Export Ready-to-Host Store</h2>
+            <span class="inline-block rounded-full bg-[#D4AF37]/20 px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider text-[#F5DF96]">Live Auto-Sync</span>
+            <h2 class="mt-3 font-display text-lg font-extrabold text-white">Direct Live Updates Active</h2>
             <p class="mt-1.5 text-xs leading-relaxed text-emerald-100/85">
-              Download a clean, self-contained <code class="rounded bg-white/10 px-1.5 py-0.5 font-mono">index.html</code> file with all your latest Store Settings, Live Tracker URL, UPI ID, PIN, and eBook catalog baked directly inside.
+              Every eBook or setting you save in this dashboard syncs straight to your Google Sheet and appears live for all visitors automatically. Use the button below only if you want an offline backup copy of your <code class="rounded bg-white/10 px-1.5 py-0.5 font-mono">index.html</code>.
             </p>
             <button id="download-hosted-html-btn" type="button" class="mt-5 flex w-full items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-r from-[#D4AF37] via-[#E5C158] to-[#D4AF37] px-5 py-3.5 text-sm font-extrabold text-[#02241B] shadow-lg transition-all hover:brightness-105 active:scale-[0.99]">
               <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-              <span>Download Ready-to-Host Website (index.html)</span>
+              <span>Download Backup Copy (index.html)</span>
             </button>
           </div>
 
@@ -948,28 +952,30 @@
     </div>
   </div>
 
-  <!-- MODAL 2: OWNER PIN LOGIN MODAL -->
-  <div id="modal-pin" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
+  <!-- MODAL 2: OWNER PASSWORD LOGIN MODAL -->
+  <div id="modal-password" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
     <div class="w-full max-w-sm overflow-hidden rounded-3xl bg-white shadow-2xl">
       <div class="bg-[#064E3B] px-6 py-5 text-center text-white">
         <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#D4AF37]/20 text-[#D4AF37]">
           <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
         </div>
         <h3 class="mt-3 font-display text-lg font-extrabold">Owner Dashboard Access</h3>
-        <p class="mt-1 text-xs text-emerald-100/80">Enter your 4-digit PIN to view live sales, visitors, and catalog controls.</p>
+        <p class="mt-1 text-xs text-emerald-100/80">Enter your owner password to manage eBooks, view live sales, and update settings.</p>
       </div>
 
-      <form id="pin-login-form" class="p-6" novalidate>
-        <label for="owner-pin-input" class="mb-1.5 block text-center text-xs font-bold text-slate-600">4-Digit Security PIN</label>
-        <input id="owner-pin-input" type="password" inputmode="numeric" maxlength="4" placeholder="••••" class="w-full rounded-2xl border-2 border-slate-200 px-4 py-3.5 text-center font-mono text-2xl font-extrabold tracking-[0.6em] text-[#064E3B] focus:border-[#064E3B] focus:outline-none">
-        <p id="pin-error-msg" class="hidden mt-2 text-center text-xs font-semibold text-rose-600">Incorrect PIN. Please try again.</p>
-        <p id="pin-default-hint" class="hidden mt-3 rounded-xl bg-amber-50 px-3 py-2 text-center text-[11px] font-medium text-amber-900">
-          First-time setup PIN is <strong class="font-mono">1234</strong> — change it anytime inside Settings.
-        </p>
+      <form id="password-login-form" class="p-6" novalidate>
+        <label for="owner-password-input" class="mb-1.5 block text-xs font-bold text-slate-600">Owner Password</label>
+        <div class="relative">
+          <input id="owner-password-input" type="password" autocomplete="current-password" placeholder="Enter password" class="w-full rounded-2xl border-2 border-slate-200 py-3.5 pr-16 pl-4 text-sm font-bold tracking-wider text-[#064E3B] focus:border-[#064E3B] focus:outline-none">
+          <button id="toggle-password-vis-btn" type="button" class="absolute top-1/2 right-3 -translate-y-1/2 rounded-lg px-2 py-1 text-[11px] font-bold text-slate-500 hover:bg-slate-100 hover:text-[#064E3B]">
+            Show
+          </button>
+        </div>
+        <p id="password-error-msg" class="hidden mt-2 text-center text-xs font-semibold text-rose-600">Incorrect password. Please try again.</p>
 
         <div class="mt-5 flex gap-2.5">
-          <button id="pin-cancel-btn" type="button" class="flex-1 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-50">Cancel</button>
-          <button type="submit" class="flex-1 rounded-xl bg-[#064E3B] px-4 py-2.5 text-xs font-extrabold text-[#F5DF96] hover:bg-[#043528]">Unlock</button>
+          <button id="password-cancel-btn" type="button" class="flex-1 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-50">Cancel</button>
+          <button id="password-submit-btn" type="submit" class="flex-1 rounded-xl bg-[#064E3B] px-4 py-2.5 text-xs font-extrabold text-[#F5DF96] hover:bg-[#043528]">Unlock</button>
         </div>
       </form>
     </div>
@@ -993,6 +999,9 @@
   <!-- APPLICATION LOGIC -->
   <script>
     (function () {
+      const OWNER_DEVICE_KEY = "ps_is_owner_device";
+      const LIVE_CACHE_KEY = "ps_live_store_cache_v1";
+
       function loadSeedData() {
         const fallback = {
           settings: {
@@ -1004,7 +1013,6 @@
             instagramHandle: "https://www.instagram.com/pocketshelf.in?knvt=aWgyOXJveDBrZ2gw",
             telegramHandle: "https://t.me/pocketshelf",
             supportEmail: "shreepalpurohit080@gmail.com",
-            ownerPin: "2008",
             liveTrackerUrl: "https://script.google.com/macros/s/AKfycbwrONJ7rZZc2j92pKUhXZQUNLPVYsJdT5E4-WZ9_aMoq9-XOKnWjEwmy8PKdqsyPi9i/exec"
           },
           ebooks: []
@@ -1013,8 +1021,11 @@
           const el = document.getElementById("pocket-shelf-seed-data");
           if (!el) return fallback;
           const parsed = JSON.parse(el.textContent || "{}");
+          const mergedSettings = { ...fallback.settings, ...(parsed.settings || {}) };
+          delete mergedSettings.ownerPin;
+          delete mergedSettings.ownerPassword;
           return {
-            settings: { ...fallback.settings, ...(parsed.settings || {}) },
+            settings: mergedSettings,
             ebooks: Array.isArray(parsed.ebooks) ? parsed.ebooks : []
           };
         } catch (err) {
@@ -1059,6 +1070,7 @@
         forceDirectUpiOnCheckout: false,
         lastOrder: null,
         ownerUnlocked: false,
+        sessionPassword: "",
         activeOwnerTab: "analytics",
         chartMode: "daily",
         orderPeriodFilter: "all",
@@ -1068,6 +1080,69 @@
 
       let analyticsChartInstance = null;
       let pendingConfirmAction = null;
+
+      function isOwnerDevice() {
+        try {
+          return localStorage.getItem(OWNER_DEVICE_KEY) === "1";
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function setOwnerDevice(enabled) {
+        try {
+          if (enabled) localStorage.setItem(OWNER_DEVICE_KEY, "1");
+          else localStorage.removeItem(OWNER_DEVICE_KEY);
+        } catch (e) {}
+        updateOwnerDeviceBadge();
+      }
+
+      function updateOwnerDeviceBadge() {
+        const btn = document.getElementById("owner-device-toggle-btn");
+        const txt = document.getElementById("owner-device-toggle-text");
+        if (!btn || !txt) return;
+        const ignored = isOwnerDevice();
+        if (ignored) {
+          btn.className = "inline-flex items-center gap-1.5 rounded-full border border-[#D4AF37]/45 bg-[#043528] px-2.5 py-0.5 text-[11px] font-semibold text-[#F5DF96] transition-colors hover:bg-[#0A664E]";
+          txt.textContent = "My Visits Ignored: ON";
+        } else {
+          btn.className = "inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-100/80 transition-colors hover:bg-white/20";
+          txt.textContent = "My Visits Ignored: OFF";
+        }
+      }
+
+      function saveLocalStoreCache() {
+        try {
+          const safeSettings = { ...state.settings };
+          delete safeSettings.ownerPin;
+          delete safeSettings.ownerPassword;
+          localStorage.setItem(
+            LIVE_CACHE_KEY,
+            JSON.stringify({ settings: safeSettings, ebooks: state.ebooks, cachedAt: Date.now() })
+          );
+        } catch (e) {}
+      }
+
+      function applyCachedStoreIfPresent() {
+        try {
+          const raw = localStorage.getItem(LIVE_CACHE_KEY);
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.settings) {
+            const safe = { ...parsed.settings };
+            delete safe.ownerPin;
+            delete safe.ownerPassword;
+            state.settings = {
+              ...state.settings,
+              ...safe,
+              liveTrackerUrl: safe.liveTrackerUrl || state.settings.liveTrackerUrl
+            };
+          }
+          if (parsed && Array.isArray(parsed.ebooks) && parsed.ebooks.length > 0) {
+            state.ebooks = parsed.ebooks;
+          }
+        } catch (e) {}
+      }
 
       function getLocalDateKey(dateObj) {
         const dt = dateObj || new Date();
@@ -1146,7 +1221,7 @@
       }
 
       function getTrackerUrl() {
-        return String(state.settings.liveTrackerUrl || "").trim();
+        return String(state.settings.liveTrackerUrl || SEED.settings.liveTrackerUrl || "").trim();
       }
 
       function copyToClipboard(text) {
@@ -1220,8 +1295,114 @@
       }
 
       // =======================================================================
-      // LIVE GOOGLE SHEETS TRACKING (WORKS ACROSS ALL DEVICES & ACCOUNTS)
+      // LIVE GOOGLE SHEETS CMS + TRACKING (PASSWORD VERIFIED ON SERVER ONLY)
       // =======================================================================
+
+      function applyLiveStorePayload(remoteSettings, remoteEbooks) {
+        let changed = false;
+        if (remoteSettings && typeof remoteSettings === "object") {
+          const safe = { ...remoteSettings };
+          delete safe.ownerPin;
+          delete safe.ownerPassword;
+          state.settings = {
+            ...state.settings,
+            ...safe,
+            liveTrackerUrl: safe.liveTrackerUrl || state.settings.liveTrackerUrl || SEED.settings.liveTrackerUrl
+          };
+          changed = true;
+        }
+        if (Array.isArray(remoteEbooks)) {
+          state.ebooks = remoteEbooks;
+          changed = true;
+        }
+        if (changed) {
+          saveLocalStoreCache();
+          renderBranding();
+          renderFilters();
+          renderCatalog();
+          if (state.activeView === "checkout" && state.selectedBook) {
+            const updatedBook = state.ebooks.find((b) => b.id === state.selectedBook.id);
+            if (updatedBook) {
+              state.selectedBook = updatedBook;
+              populateCheckoutView(updatedBook);
+            }
+          }
+          if (state.activeView === "owner") {
+            renderOwnerEbooksList();
+            populateOwnerSettingsForm();
+            renderRedirectUrlsList();
+            renderOwnerAnalytics();
+          }
+        }
+      }
+
+      async function fetchPublicConfig() {
+        const trackerUrl = getTrackerUrl();
+        if (!trackerUrl) return;
+        try {
+          const url = `${trackerUrl}?action=public_config&_t=${Date.now()}`;
+          const res = await fetch(url, { method: "GET", redirect: "follow", cache: "no-store" });
+          const data = await res.json();
+          if (data && data.ok) {
+            applyLiveStorePayload(
+              data.hasSettings ? data.settings : null,
+              data.hasEbooks ? data.ebooks : null
+            );
+          }
+        } catch (err) {
+          console.warn("Public live config skipped (using seed/cache):", err);
+        }
+      }
+
+      async function saveStoreLiveToCloud(newPassword) {
+        const trackerUrl = getTrackerUrl();
+        if (!trackerUrl) {
+          showToast("Live Tracker URL missing in Settings.", "error");
+          return false;
+        }
+
+        const safeSettings = { ...state.settings };
+        delete safeSettings.ownerPin;
+        delete safeSettings.ownerPassword;
+
+        const payload = {
+          action: "save_store",
+          password: String(state.sessionPassword || "").trim(),
+          settings: safeSettings,
+          ebooks: state.ebooks
+        };
+        if (newPassword && String(newPassword).trim().length >= 6) {
+          payload.newPassword = String(newPassword).trim();
+        }
+
+        updateSyncBadge("loading", "Publishing Live...");
+        try {
+          const res = await fetch(trackerUrl, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload),
+            redirect: "follow"
+          });
+          const data = await res.json();
+          if (data && data.ok) {
+            if (payload.newPassword) {
+              state.sessionPassword = payload.newPassword;
+            }
+            saveLocalStoreCache();
+            updateSyncBadge("live", "Live Sheet Connected");
+            return true;
+          } else {
+            updateSyncBadge("offline", (data && data.error) || "Save Failed");
+            showToast("Could not publish live: " + ((data && data.error) || "Check Apps Script deployment"), "error");
+            return false;
+          }
+        } catch (err) {
+          console.error("Live CMS publish failed:", err);
+          updateSyncBadge("offline", "Publish Error");
+          showToast("Live publish failed. Make sure Apps Script was deployed as New version.", "error");
+          return false;
+        }
+      }
 
       function detectDeviceType() {
         const ua = navigator.userAgent || "";
@@ -1232,6 +1413,7 @@
       }
 
       function logLiveVisit() {
+        if (isOwnerDevice()) return;
         const trackerUrl = getTrackerUrl();
         if (!trackerUrl) return;
         try {
@@ -1336,32 +1518,38 @@
         };
       }
 
-      async function fetchLiveStats(showFeedback) {
+      async function fetchLiveStats(showFeedback, overridePassword) {
         const trackerUrl = getTrackerUrl();
         if (!trackerUrl) {
           updateSyncBadge("offline", "No Tracker URL Set");
-          return;
+          return { ok: false, offline: true, error: "Tracker URL missing." };
         }
 
         updateSyncBadge("loading", "Syncing Live Data...");
-        const pin = String(state.settings.ownerPin || "2008").trim();
-        const url = `${trackerUrl}?action=stats&pin=${encodeURIComponent(pin)}&_t=${Date.now()}`;
+        const pass = String(overridePassword !== undefined ? overridePassword : state.sessionPassword || "").trim();
+        const url = `${trackerUrl}?action=stats&password=${encodeURIComponent(pass)}&_t=${Date.now()}`;
 
         try {
           const res = await fetch(url, { method: "GET", redirect: "follow", cache: "no-store" });
           const data = await res.json();
 
           if (!data || !data.ok) {
-            updateSyncBadge("offline", data && data.error ? data.error : "Sync Error");
-            if (showFeedback) showToast("Live sync failed: " + (data && data.error ? data.error : "Check PIN / URL"), "error");
-            return;
+            const errMsg = (data && data.error) || "Incorrect password.";
+            updateSyncBadge("offline", errMsg);
+            if (showFeedback) showToast(errMsg, "error");
+            return { ok: false, locked: Boolean(data && data.locked), error: errMsg };
           }
 
           state.liveStats = data;
           const todayKey = data.todayDate || getLocalDateKey();
-          state.visitsByDate = {
-            [todayKey]: Number(data.todayVisitors) || 0
-          };
+          state.visitsByDate =
+            data.visitsByDate && typeof data.visitsByDate === "object"
+              ? data.visitsByDate
+              : { [todayKey]: Number(data.todayVisitors) || 0 };
+
+          if (data.settings || Array.isArray(data.ebooks)) {
+            applyLiveStorePayload(data.settings || null, Array.isArray(data.ebooks) ? data.ebooks : null);
+          }
 
           const serverOrders = Array.isArray(data.recentOrders)
             ? data.recentOrders.map(normalizeLiveOrder)
@@ -1376,11 +1564,13 @@
             renderOwnerAnalytics();
             renderOrdersTable();
           }
-          if (showFeedback) showToast("Live visitors & sales refreshed!");
+          if (showFeedback) showToast("Live visitors, sales & catalog refreshed!");
+          return { ok: true };
         } catch (err) {
           console.error("Live stats fetch failed:", err);
           updateSyncBadge("offline", "Live Sync Offline");
-          if (showFeedback) showToast("Could not reach Google Sheets tracker. Check internet & URL.", "error");
+          if (showFeedback) showToast("Could not reach server. Check internet & Apps Script deployment.", "error");
+          return { ok: false, offline: true, error: "Network error. Please check your internet connection." };
         }
       }
 
@@ -1466,11 +1656,6 @@
         document.getElementById("footer-tg-link").href = tgUrl;
         document.getElementById("thankyou-help-link").href = tgUrl;
         document.getElementById("footer-ig-link").href = igUrl;
-
-        const pinHint = document.getElementById("pin-default-hint");
-        if (pinHint) {
-          pinHint.classList.toggle("hidden", String(s.ownerPin) !== "1234");
-        }
       }
 
       function renderFilters() {
@@ -1937,7 +2122,7 @@
       }
 
       // =======================================================================
-      // LEGAL MODALS & OWNER PIN
+      // LEGAL MODALS & OWNER PASSWORD MODAL
       // =======================================================================
 
       function openLegalModal(type) {
@@ -1995,35 +2180,39 @@
         document.getElementById("modal-legal").classList.add("hidden");
       }
 
-      function openPinModal() {
+      function openPasswordModal() {
         if (state.ownerUnlocked) {
-          openOwnerDashboard();
+          openOwnerDashboard(false);
           return;
         }
-        const input = document.getElementById("owner-pin-input");
+        const input = document.getElementById("owner-password-input");
+        const visBtn = document.getElementById("toggle-password-vis-btn");
         input.value = "";
-        document.getElementById("pin-error-msg").classList.add("hidden");
-        document.getElementById("modal-pin").classList.remove("hidden");
+        input.type = "password";
+        if (visBtn) visBtn.textContent = "Show";
+        document.getElementById("password-error-msg").classList.add("hidden");
+        document.getElementById("modal-password").classList.remove("hidden");
         setTimeout(() => input.focus(), 50);
       }
 
-      function closePinModal() {
-        document.getElementById("modal-pin").classList.add("hidden");
+      function closePasswordModal() {
+        document.getElementById("modal-password").classList.add("hidden");
       }
 
       // =======================================================================
       // OWNER DASHBOARD
       // =======================================================================
 
-      function openOwnerDashboard() {
+      function openOwnerDashboard(shouldFetch) {
         switchView("owner");
+        updateOwnerDeviceBadge();
         switchOwnerTab(state.activeOwnerTab || "analytics");
         renderOwnerAnalytics();
         renderOrdersTable();
         renderOwnerEbooksList();
         populateOwnerSettingsForm();
         renderRedirectUrlsList();
-        fetchLiveStats(false);
+        if (shouldFetch !== false) fetchLiveStats(false);
       }
 
       function switchOwnerTab(tabName) {
@@ -2055,6 +2244,10 @@
 
         let todayVisits = state.visitsByDate[todayKey] || 0;
         let totalVisits = Object.values(state.visitsByDate).reduce((s, v) => s + (Number(v) || 0), 0);
+        let monthVisits = 0;
+        Object.entries(state.visitsByDate).forEach(([dk, c]) => {
+          if (dk.startsWith(monthKey)) monthVisits += Number(c) || 0;
+        });
 
         let todayOrders = 0, todayRev = 0, monthOrders = 0, monthRev = 0, allTimeRev = 0, allTimeOrders = 0;
 
@@ -2068,7 +2261,6 @@
           if (mk === monthKey) { monthOrders += 1; monthRev += amt; }
         });
 
-        // Override with authoritative Google Sheet totals when synced
         if (state.liveStats) {
           todayVisits = Number(state.liveStats.todayVisitors) || 0;
           totalVisits = Number(state.liveStats.totalVisitors) || 0;
@@ -2085,7 +2277,7 @@
         document.getElementById("kpi-today-visitors").textContent = todayVisits.toLocaleString("en-IN");
         document.getElementById("kpi-total-visitors").textContent = totalVisits.toLocaleString("en-IN");
         document.getElementById("kpi-month-visitors-sub").textContent = state.liveStats
-          ? `Live synced • ${todayVisits} today`
+          ? `${monthVisits.toLocaleString("en-IN")} visits this month`
           : "Waiting for live sync...";
         document.getElementById("kpi-today-revenue").textContent = formatINR(todayRev);
         document.getElementById("kpi-today-orders-sub").textContent = `${todayOrders} ${todayOrders === 1 ? "order" : "orders"} today`;
@@ -2150,7 +2342,6 @@
         const revenueSeries = [];
         const visitorSeries = [];
         const now = new Date();
-        const curMonthKey = getLocalMonthKey(now);
 
         if (state.chartMode === "daily") {
           document.getElementById("chart-subtitle").textContent = "Last 7 days daily sales revenue (₹) and store visits";
@@ -2177,13 +2368,9 @@
             }, 0);
             revenueSeries.push(mRev);
             let mVisits = 0;
-            if (mk === curMonthKey && state.liveStats) {
-              mVisits = Number(state.liveStats.totalVisitors) || 0;
-            } else {
-              Object.entries(state.visitsByDate).forEach(([dk, c]) => {
-                if (dk.startsWith(mk)) mVisits += Number(c) || 0;
-              });
-            }
+            Object.entries(state.visitsByDate).forEach(([dk, c]) => {
+              if (dk.startsWith(mk)) mVisits += Number(c) || 0;
+            });
             visitorSeries.push(mVisits);
           }
         }
@@ -2393,8 +2580,8 @@
       function resetEbookCrudForm() {
         document.getElementById("ebook-crud-form").reset();
         document.getElementById("crud-id").value = "";
-        document.getElementById("ebook-crud-heading").textContent = "Add New eBook";
-        document.getElementById("ebook-crud-submit").textContent = "Save eBook to Store";
+        document.getElementById("ebook-crud-heading").textContent = "Add New eBook (Publishes Live)";
+        document.getElementById("ebook-crud-submit").textContent = "Save & Publish Live";
         document.getElementById("ebook-crud-cancel").classList.add("hidden");
       }
 
@@ -2416,13 +2603,13 @@
         document.getElementById("crud-subtitle").value = book.subtitle || "";
         document.getElementById("crud-highlights").value = Array.isArray(book.highlights) ? book.highlights.join("\n") : "";
 
-        document.getElementById("ebook-crud-heading").textContent = "Edit eBook";
-        document.getElementById("ebook-crud-submit").textContent = "Update eBook";
+        document.getElementById("ebook-crud-heading").textContent = "Edit eBook (Publishes Live)";
+        document.getElementById("ebook-crud-submit").textContent = "Update & Publish Live";
         document.getElementById("ebook-crud-cancel").classList.remove("hidden");
         document.getElementById("ebook-crud-form").scrollIntoView({ behavior: "smooth", block: "nearest" });
       }
 
-      function saveEbookCrudForm(e) {
+      async function saveEbookCrudForm(e) {
         e.preventDefault();
         const existingId = document.getElementById("crud-id").value.trim();
         const title = document.getElementById("crud-title").value.trim();
@@ -2468,6 +2655,11 @@
           createdAt: existing ? existing.createdAt || Date.now() : Date.now()
         };
 
+        const submitBtn = document.getElementById("ebook-crud-submit");
+        const prevText = submitBtn.textContent;
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Publishing Live...";
+
         const idx = state.ebooks.findIndex((b) => b.id === id);
         if (idx >= 0) state.ebooks[idx] = payload;
         else state.ebooks.push(payload);
@@ -2476,18 +2668,37 @@
         renderCatalog();
         renderOwnerEbooksList();
         renderRedirectUrlsList();
-        resetEbookCrudForm();
-        showToast(existingId ? "eBook updated! Export index.html to publish." : "New eBook added! Export index.html to publish.");
+        renderOwnerAnalytics();
+
+        const saved = await saveStoreLiveToCloud(null);
+        submitBtn.disabled = false;
+        submitBtn.textContent = prevText;
+
+        if (saved) {
+          resetEbookCrudForm();
+          showToast(existingId ? "eBook updated LIVE everywhere!" : "New eBook published LIVE everywhere!");
+        }
       }
 
-      function deleteEbookById(bookId) {
+      async function deleteEbookById(bookId) {
+        const backup = state.ebooks.slice();
         state.ebooks = state.ebooks.filter((b) => b.id !== bookId);
         renderFilters();
         renderCatalog();
         renderOwnerEbooksList();
         renderRedirectUrlsList();
-        resetEbookCrudForm();
-        showToast("eBook removed. Export index.html to publish.");
+        renderOwnerAnalytics();
+
+        const saved = await saveStoreLiveToCloud(null);
+        if (saved) {
+          resetEbookCrudForm();
+          showToast("eBook deleted LIVE everywhere!");
+        } else {
+          state.ebooks = backup;
+          renderFilters();
+          renderCatalog();
+          renderOwnerEbooksList();
+        }
       }
 
       function populateOwnerSettingsForm() {
@@ -2497,11 +2708,11 @@
         document.getElementById("set-tagline").value = s.tagline || "";
         document.getElementById("set-subtagline").value = s.subTagline || "";
         document.getElementById("set-upi-id").value = s.upiId || "";
-        document.getElementById("set-tracker-url").value = s.liveTrackerUrl || "";
+        document.getElementById("set-tracker-url").value = s.liveTrackerUrl || SEED.settings.liveTrackerUrl || "";
         document.getElementById("set-instagram").value = s.instagramHandle || "";
         document.getElementById("set-telegram").value = s.telegramHandle || "";
         document.getElementById("set-email").value = s.supportEmail || "";
-        document.getElementById("set-pin").value = s.ownerPin || "2008";
+        document.getElementById("set-new-password").value = "";
       }
 
       function renderRedirectUrlsList() {
@@ -2525,13 +2736,18 @@
           .join("");
       }
 
-      function saveOwnerSettingsForm(e) {
+      async function saveOwnerSettingsForm(e) {
         e.preventDefault();
-        const pinVal = document.getElementById("set-pin").value.replace(/\D/g, "").trim();
-        if (!/^\d{4}$/.test(pinVal)) {
-          showToast("Owner PIN must be exactly 4 numeric digits.", "error");
+        const newPassVal = document.getElementById("set-new-password").value.trim();
+        if (newPassVal && newPassVal.length < 6) {
+          showToast("New password must be at least 6 characters long.", "error");
           return;
         }
+
+        const saveBtn = document.getElementById("settings-save-btn");
+        const prevText = saveBtn.textContent;
+        saveBtn.disabled = true;
+        saveBtn.textContent = "Publishing Live...";
 
         state.settings = {
           storeName: document.getElementById("set-store-name").value.trim() || "Pocket Shelf",
@@ -2539,16 +2755,22 @@
           tagline: document.getElementById("set-tagline").value.trim() || "Pocket-Sized Playbooks for Big Results",
           subTagline: document.getElementById("set-subtagline").value.trim() || "Practical, zero-fluff digital guides for students, creators, and modern learners.",
           upiId: document.getElementById("set-upi-id").value.trim() || "shreepalpurohit2008@oksbi",
-          liveTrackerUrl: document.getElementById("set-tracker-url").value.trim(),
+          liveTrackerUrl: document.getElementById("set-tracker-url").value.trim() || SEED.settings.liveTrackerUrl,
           instagramHandle: document.getElementById("set-instagram").value.trim() || "pocketshelf.in",
           telegramHandle: document.getElementById("set-telegram").value.trim() || "https://t.me/pocketshelf",
-          supportEmail: document.getElementById("set-email").value.trim() || "shreepalpurohit080@gmail.com",
-          ownerPin: pinVal
+          supportEmail: document.getElementById("set-email").value.trim() || "shreepalpurohit080@gmail.com"
         };
 
         renderBranding();
-        showToast("Settings saved! Click Download Ready-to-Host Website to update GitHub.");
-        fetchLiveStats(false);
+        const saved = await saveStoreLiveToCloud(newPassVal || null);
+
+        saveBtn.disabled = false;
+        saveBtn.textContent = prevText;
+
+        if (saved) {
+          document.getElementById("set-new-password").value = "";
+          showToast(newPassVal ? "Settings & new password updated LIVE!" : "Store & UPI settings published LIVE everywhere!");
+        }
       }
 
       function exportReadyToHostHtml() {
@@ -2557,7 +2779,10 @@
 
           const seedScript = clone.querySelector("#pocket-shelf-seed-data");
           if (seedScript) {
-            const safeJson = JSON.stringify({ settings: state.settings, ebooks: state.ebooks }, null, 2)
+            const safeSettings = { ...state.settings };
+            delete safeSettings.ownerPin;
+            delete safeSettings.ownerPassword;
+            const safeJson = JSON.stringify({ settings: safeSettings, ebooks: state.ebooks }, null, 2)
               .replace(/<\/script>/gi, "<\\/script>");
             seedScript.textContent = `\n${safeJson}\n  `;
           }
@@ -2571,7 +2796,7 @@
             "owner-panel-ebooks",
             "owner-panel-settings",
             "modal-legal",
-            "modal-pin",
+            "modal-password",
             "modal-confirm",
             "checkout-upi-notice",
             "thankyou-placeholder-notice"
@@ -2610,7 +2835,7 @@
           a.click();
           document.body.removeChild(a);
           setTimeout(() => URL.revokeObjectURL(url), 1200);
-          showToast("Downloaded index.html with your latest settings & eBooks!");
+          showToast("Backup index.html downloaded!");
         } catch (err) {
           console.error("HTML export failed:", err);
           showToast("Could not export website file. Please try again.", "error");
@@ -2713,30 +2938,69 @@
           if (e.target.id === "modal-legal") closeLegalModal();
         });
 
-        document.getElementById("footer-owner-btn").addEventListener("click", openPinModal);
-        document.getElementById("pin-cancel-btn").addEventListener("click", closePinModal);
-        document.getElementById("modal-pin").addEventListener("click", (e) => {
-          if (e.target.id === "modal-pin") closePinModal();
+        document.getElementById("footer-owner-btn").addEventListener("click", openPasswordModal);
+        document.getElementById("password-cancel-btn").addEventListener("click", closePasswordModal);
+        document.getElementById("modal-password").addEventListener("click", (e) => {
+          if (e.target.id === "modal-password") closePasswordModal();
         });
 
-        document.getElementById("pin-login-form").addEventListener("submit", (e) => {
+        document.getElementById("toggle-password-vis-btn").addEventListener("click", (e) => {
+          const inp = document.getElementById("owner-password-input");
+          const showing = inp.type === "text";
+          inp.type = showing ? "password" : "text";
+          e.currentTarget.textContent = showing ? "Show" : "Hide";
+        });
+
+        document.getElementById("password-login-form").addEventListener("submit", async (e) => {
           e.preventDefault();
-          const entered = document.getElementById("owner-pin-input").value.trim();
-          const expected = String(state.settings.ownerPin || "2008").trim();
-          if (entered === expected) {
-            state.ownerUnlocked = true;
-            closePinModal();
-            openOwnerDashboard();
-            showToast("Welcome to your Pocket Shelf Dashboard.");
-          } else {
-            document.getElementById("pin-error-msg").classList.remove("hidden");
+          const entered = document.getElementById("owner-password-input").value.trim();
+          const errEl = document.getElementById("password-error-msg");
+          const subBtn = document.getElementById("password-submit-btn");
+
+          if (!entered) {
+            errEl.textContent = "Please enter your password.";
+            errEl.classList.remove("hidden");
+            return;
           }
+
+          errEl.classList.add("hidden");
+          subBtn.disabled = true;
+          subBtn.textContent = "Verifying...";
+
+          // Always verified on private Google Apps Script server (zero password in HTML)
+          const res = await fetchLiveStats(false, entered);
+
+          subBtn.disabled = false;
+          subBtn.textContent = "Unlock";
+
+          if (res && res.ok) {
+            state.ownerUnlocked = true;
+            state.sessionPassword = entered;
+            setOwnerDevice(true);
+            closePasswordModal();
+            openOwnerDashboard(false);
+            showToast("Unlocked! Changes you make here publish live everywhere.");
+          } else {
+            errEl.textContent = (res && res.error) || "Incorrect password. Please try again.";
+            errEl.classList.remove("hidden");
+          }
+        });
+
+        document.getElementById("owner-device-toggle-btn").addEventListener("click", () => {
+          const next = !isOwnerDevice();
+          setOwnerDevice(next);
+          showToast(
+            next
+              ? "My Visits Ignored: ON (your visits won't be counted)"
+              : "My Visits Ignored: OFF (your visits will count in new tabs)"
+          );
         });
 
         document.getElementById("owner-refresh-btn").addEventListener("click", () => fetchLiveStats(true));
         document.getElementById("owner-exit-btn").addEventListener("click", () => switchView("storefront"));
         document.getElementById("owner-lock-btn").addEventListener("click", () => {
           state.ownerUnlocked = false;
+          state.sessionPassword = "";
           switchView("storefront");
           showToast("Owner Dashboard locked.");
         });
@@ -2788,9 +3052,9 @@
           if (action === "delete") {
             const target = state.ebooks.find((b) => b.id === bookId);
             openConfirmDialog(
-              "Delete eBook?",
-              `Remove "${target ? target.title : "this eBook"}" permanently from Pocket Shelf?`,
-              "Delete eBook",
+              "Delete eBook Live?",
+              `Remove "${target ? target.title : "this eBook"}" permanently from Pocket Shelf for all visitors?`,
+              "Delete Live",
               () => deleteEbookById(bookId)
             );
           }
@@ -2819,17 +3083,20 @@
           if (e.key === "Escape") {
             closeConfirmDialog();
             closeLegalModal();
-            closePinModal();
+            closePasswordModal();
           }
         });
       }
 
       function boot() {
+        applyCachedStoreIfPresent();
         renderBranding();
         renderFilters();
         renderCatalog();
         renderFaq();
+        updateOwnerDeviceBadge();
         bindEvents();
+        fetchPublicConfig();
         logLiveVisit();
         handleUrlRedirectParams();
       }
